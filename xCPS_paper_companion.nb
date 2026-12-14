@@ -37,7 +37,7 @@ Cell[TextData[{
 and entropy\n",
   FontSlant->"Italic",
   FontColor->RGBColor[0, 0, 1]],
- StyleBox["[arXiv: 2606.05204]",
+ StyleBox["Class. Quantum Grav. 43 (2026) 235021 [arXiv: 2606.05204]",
   FontColor->RGBColor[0, 0, 1]]
 }], "Subtitle",
  CellChangeTimes->{{3.9509632131664257`*^9, 3.9509632280634594`*^9}, {
