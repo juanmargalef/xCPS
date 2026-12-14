@@ -5106,7 +5106,7 @@ EndPackage[]
 (** Wrapped some global changes inside Block to avoid leakage (e.g., AddVariationalRelation).*)
 (** Improved the documentation for NoetherSymmetryQ.*)
 (** Added ExpandVertDiffRule of Extrinsic, normal and Acceleration.*)
-(** Added VertDeg of Projectormetric.*)
+(** Projected expressions keep their vertical degree: VertDeg[Projectorh[expr]] = VertDeg[expr] for the projector inert heads that xTensor defines for induced metrics (e.g. after ProjectWith[h]).*)
 (** Added ExpandVertDiff of equalities.*)
 (** Added better handle of Dir indices.*)
 (**)

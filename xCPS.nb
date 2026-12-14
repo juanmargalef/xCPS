@@ -32559,7 +32559,7 @@ check, Block for internal flags, dead code removed, typos in usage messages.\n\
  "NoetherSymmetryQ"], "InlineCode",ExpressionUUID->
   "8aafcb5b-3519-1046-9b78-6aba9b68ff10"],
  ".\n* Added ExpandVertDiffRule of Extrinsic, normal and Acceleration.\n* \
-Added VertDeg of Projectormetric.\n* Added ExpandVertDiff of equalities.\n* \
+Projected expressions keep their vertical degree: VertDeg[Projectorh[expr]] = VertDeg[expr] for the projector inert heads that xTensor defines for induced metrics (e.g. after ProjectWith[h]).\n* Added ExpandVertDiff of equalities.\n* \
 Added better handle of Dir indices.\n\n### Refactoring ###\n* Changed some == \
 comparisons to === for robustness.\n* Simplified ",
  Cell[BoxData[
