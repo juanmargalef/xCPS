@@ -299,7 +299,7 @@ ListVariationalRelationsOf::usage="ListVariationalRelationsOf[tensor, options] r
 
 MakeVertRule::usage="MakeVertRule[{lhs, rhs}, opts] calls MakeRule twice: one for {'lhs' \[RightArrow] 'rhs'} and the other for {ExpandVertDiff[options][VertDiff[lhs]] \[RightArrow] ExpandVertDiff[options][VertDiff[rhs]]}. It accepts the options of both MakeRule and ExpandVertDiff.";
 
-NoetherCurrent::usage="NoetherCurrent[vvf][der, iteration][Lagrangian, optionalfunctions] computes the Noether current associated with a given variational vector field and Lagrangian. It is given by SymmetryPotential[vvf][der][Lagrangian]-VertInt[vvf][\[CapitalTheta]] where \[CapitalTheta] is the SymplecticPotential. There is an overall sign controlled by $NoetherCurrentSign.";
+NoetherCurrent::usage="NoetherCurrent[vvf][der, iteration][Lagrangian, optionalfunctions] computes the Noether current associated with a given variational vector field and Lagrangian. It is given by SymmetryPotential[vvf][der][Lagrangian]-VertInt[vvf][\[CapitalTheta]] where \[CapitalTheta] is the SymplecticPotential. There is an overall sign controlled by $NoetherCurrentSign. If the symmetry potential cannot be found (FindPotentialGradient loops or does not converge), it returns $Failed with a message instead of an incomplete current.";
 
 SymmetryPotential::usage="SymmetryPotential[vvf][der][Lagrangian] computes the Noether potential associated with 'Lagrangian'.";
 
@@ -5017,13 +5017,15 @@ Protect[SymmetryPotential];
 (*0.0.0. NoetherCurrent*)
 
 
+NoetherCurrent::incomplete="The symmetry potential could not be computed (FindPotentialGradient did not converge), so no Noether current is returned. For diffeomorphisms use CurrentFromVector; otherwise pass simplification functions (e.g. a Bianchi identity rule) as optionalfunctions or a finite iteration to inspect partial results.";
+
 NoetherCurrent[vvf_][metric_?MetricQ][Lagrangian_?LagrangianQ,optionalfunctions___]/;(VVFQ[vvf]||GeneralizedVVFQ[vvf]):=NoetherCurrent[vvf][CovDOfMetric[metric]][Lagrangian,optionalfunctions]
 NoetherCurrent[vvf_][der_?CovDQ][Lagrangian_?LagrangianQ,optionalfunctions___]/;(VVFQ[vvf]||GeneralizedVVFQ[vvf]):=NoetherCurrent[vvf][der,Infinity][Lagrangian,optionalfunctions]
 
 NoetherCurrent[vvf_][metric_?MetricQ,iteration_][Lagrangian_?LagrangianQ,optionalfunctions___]/;(VVFQ[vvf]||GeneralizedVVFQ[vvf]):=NoetherCurrent[vvf][CovDOfMetric[metric],iteration][Lagrangian,optionalfunctions]
 
-NoetherCurrent[vvf_?VVFQ][der_?CovDQ,iteration_][Lagrangian_?LagrangianQ,optionalfunctions___]:=Check[$NoetherCurrentSign (SymmetryPotential[vvf][der,iteration][Lagrangian,optionalfunctions]-(VertInt[vvf][SymplecticPotential[ComponentsOfVVF[vvf],der][Lagrangian]]//ExpandVertInt[])),$Failed,$RecursionLimit::reclim]
-NoetherCurrent[vvf_?GeneralizedVVFQ][der_?CovDQ,iteration_][Lagrangian_?LagrangianQ,optionalfunctions___]:=Check[$NoetherCurrentSign (SymmetryPotential[vvf][der,iteration][Lagrangian,optionalfunctions]-(VertInt[vvf][SymplecticPotential[ComponentsOfGeneralizedVVF[vvf],der][Lagrangian]]//ExpandVertInt[])),$Failed,$RecursionLimit::reclim]
+NoetherCurrent[vvf_?VVFQ][der_?CovDQ,iteration_][Lagrangian_?LagrangianQ,optionalfunctions___]:=Check[$NoetherCurrentSign (SymmetryPotential[vvf][der,iteration][Lagrangian,optionalfunctions]-(VertInt[vvf][SymplecticPotential[ComponentsOfVVF[vvf],der][Lagrangian]]//ExpandVertInt[])),(Message[NoetherCurrent::incomplete];$Failed),{$RecursionLimit::reclim,FindPotentialGradient::loopzero,FindPotentialGradient::maxdepth,FindPotentialGradient::nonormal}]
+NoetherCurrent[vvf_?GeneralizedVVFQ][der_?CovDQ,iteration_][Lagrangian_?LagrangianQ,optionalfunctions___]:=Check[$NoetherCurrentSign (SymmetryPotential[vvf][der,iteration][Lagrangian,optionalfunctions]-(VertInt[vvf][SymplecticPotential[ComponentsOfGeneralizedVVF[vvf],der][Lagrangian]]//ExpandVertInt[])),(Message[NoetherCurrent::incomplete];$Failed),{$RecursionLimit::reclim,FindPotentialGradient::loopzero,FindPotentialGradient::maxdepth,FindPotentialGradient::nonormal}]
 
 Protect[NoetherCurrent];
 

@@ -19,7 +19,6 @@ identifiers:
     description: Article in Classical and Quantum Gravity
   - type: doi
     value: 10.48550/arXiv.2606.05204
-    description: arXiv preprint
 repository-code: 'https://github.com/juanmargalef/xCPS/'
 abstract: >-
   xCPS is a Mathematica package that implements the

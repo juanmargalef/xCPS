@@ -1,6 +1,6 @@
 # xCPS: Covariant Phase Space for xAct
 
-[![License: GPL](https://img.shields.io/badge/License-GPL-blue.svg)](LICENSE.txt) [![xAct](https://img.shields.io/badge/xAct-compatible-green.svg)](http://www.xact.es/)
+[![License: GPL](https://img.shields.io/badge/License-GPL-blue.svg)](LICENSE.txt) [![xAct](https://img.shields.io/badge/xAct-compatible-green.svg)](http://www.xact.es/) [![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/juanmargalef) [![Donate with PayPal](https://img.shields.io/badge/PayPal-donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/juanmargalefbentabol)
 
 **xCPS** is a [Mathematica](https://www.wolfram.com/mathematica/) package that implements the **Covariant Phase Space (CPS)** formalism for field theories within the [xAct](http://www.xact.es/) tensor algebra suite.
 
@@ -123,6 +123,8 @@ For questions, bug reports, or feature requests:
 - **xAct Community**: Join discussions on the [xAct Google Group](https://groups.google.com/g/xAct)
 
 - Send me an email (info in the [xCPS_doc.nb](xCPS_doc.nb) file)
+
+If you like my work, you might consider buying me a coffee on [Ko-fi](https://ko-fi.com/juanmargalef) or [PayPal](https://paypal.me/juanmargalefbentabol).
 
 ## License
 

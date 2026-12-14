@@ -858,7 +858,7 @@ optionalfunctions] computes the Noether current associated with a given \
 variational vector field and Lagrangian. It is given by \
 SymmetryPotential[vvf][der][Lagrangian]-VertInt[vvf][\[CapitalTheta]] where \
 \[CapitalTheta] is the SymplecticPotential. There is an overall sign \
-controlled by $NoetherCurrentSign.\>\""}], ";"}], "\[IndentingNewLine]"}], "\n", 
+controlled by $NoetherCurrentSign. If the symmetry potential cannot be found (FindPotentialGradient loops or does not converge), it returns $Failed with a message instead of an incomplete current.\>\""}], ";"}], "\[IndentingNewLine]"}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{
@@ -31979,6 +31979,10 @@ a4ae15501628"],
 Cell[BoxData[{
  RowBox[{
   RowBox[{
+   RowBox[{"NoetherCurrent", "::", "incomplete"}], "=", 
+   "\"\<The symmetry potential could not be computed (FindPotentialGradient did not converge), so no Noether current is returned. For diffeomorphisms use CurrentFromVector; otherwise pass simplification functions (e.g. a Bianchi identity rule) as optionalfunctions or a finite iteration to inspect partial results.\>\""}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
    RowBox[{
     RowBox[{
      RowBox[{"NoetherCurrent", "[", "vvf_", "]"}], "[", 
@@ -32068,8 +32072,17 @@ Cell[BoxData[{
              RowBox[{"ComponentsOfVVF", "[", "vvf", "]"}], ",", "der"}], 
             "]"}], "[", "Lagrangian", "]"}], "]"}], "//", 
          RowBox[{"ExpandVertInt", "[", "]"}]}], ")"}]}], ")"}]}], ",", 
-    "$Failed", ",", 
-    RowBox[{"$RecursionLimit", "::", "reclim"}]}], "]"}]}], "\n", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Message", "[", 
+       RowBox[{"NoetherCurrent", "::", "incomplete"}], "]"}], ";", 
+      "$Failed"}], ")"}], ",", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"$RecursionLimit", "::", "reclim"}], ",", 
+      RowBox[{"FindPotentialGradient", "::", "loopzero"}], ",", 
+      RowBox[{"FindPotentialGradient", "::", "maxdepth"}], ",", 
+      RowBox[{"FindPotentialGradient", "::", "nonormal"}]}], "}"}]}], "]"}]}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{
@@ -32101,8 +32114,17 @@ Cell[BoxData[{
               RowBox[{"ComponentsOfGeneralizedVVF", "[", "vvf", "]"}], ",", 
               "der"}], "]"}], "[", "Lagrangian", "]"}], "]"}], "//", 
           RowBox[{"ExpandVertInt", "[", "]"}]}], ")"}]}], ")"}]}], ",", 
-     "$Failed", ",", 
-     RowBox[{"$RecursionLimit", "::", "reclim"}]}], "]"}]}], "\n"}], "\n", 
+     RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Message", "[", 
+       RowBox[{"NoetherCurrent", "::", "incomplete"}], "]"}], ";", 
+      "$Failed"}], ")"}], ",", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"$RecursionLimit", "::", "reclim"}], ",", 
+      RowBox[{"FindPotentialGradient", "::", "loopzero"}], ",", 
+      RowBox[{"FindPotentialGradient", "::", "maxdepth"}], ",", 
+      RowBox[{"FindPotentialGradient", "::", "nonormal"}]}], "}"}]}], "]"}]}], "\n"}], "\n", 
  RowBox[{
   RowBox[{"Protect", "[", "NoetherCurrent", "]"}], ";"}]}], "Code",
  CellChangeTimes->{{3.950034331813085*^9, 3.950034356207617*^9}, {
