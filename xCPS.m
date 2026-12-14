@@ -51,7 +51,7 @@
 
 
 (* ::Input::Initialization:: *)
-xAct`xCPS`$Version={"1.1.2",{2026,10,28}};
+xAct`xCPS`$Version={"1.1.2",{2026,12,14}};
 xAct`xCPS`$xTensorVersionExpected={"1.1.4",{2020,2,16}};
 
 
@@ -5058,7 +5058,7 @@ EndPackage[]
 
 
 (* ::Section:: *)
-(*0.0. v1.1.2 [2026-XX-XX]*)
+(*0.0. v1.1.2 [2026-12-14]*)
 
 
 (* ::Text:: *)
