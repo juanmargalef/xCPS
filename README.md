@@ -48,8 +48,22 @@ If xCPS contributes to your research, please cite:
 
 ### The Package
 
-> J. Margalef-Bentabol, "xCPS: an xAct package for covariant phase space, Noether charges, and entropy
-", arXiv preprint [2606.05204](https://arxiv.org/abs/2606.05204)
+> J. Margalef-Bentabol, "xCPS: an xAct package for covariant phase space, Noether charges, and entropy", [*Class. Quantum Grav.* **43**, 235021 (2026)](https://doi.org/10.1088/1361-6382/aec29e). [arXiv:2606.05204](https://arxiv.org/abs/2606.05204)
+
+```bibtex
+@article{MargalefBentabol:2026xcps,
+  author  = {Margalef-Bentabol, Juan},
+  title   = {{xCPS: an xAct package for covariant phase space, Noether charges, and entropy}},
+  journal = {Class. Quantum Grav.},
+  volume  = {43},
+  number  = {23},
+  pages   = {235021},
+  year    = {2026},
+  doi     = {10.1088/1361-6382/aec29e},
+  eprint  = {2606.05204},
+  archivePrefix = {arXiv}
+}
+```
 
 ### Theoretical Foundation
 

@@ -43,7 +43,7 @@
 (* ::Item:: *)
 (*xCPS: an xAct package for covariant phase space, Noether charges, and entropy*)
 (*Juan Margalef-Bentabol*)
-(*arXiv preprint [2606.05204]*)
+(*Class. Quantum Grav. 43 (2026) 235021 [arXiv:2606.05204]*)
 
 
 (* ::Input:: *)
@@ -51,16 +51,16 @@
 
 
 (* ::Input::Initialization:: *)
-xAct`xCPS`$Version={"1.1.1",{2026,07,13}};
+xAct`xCPS`$Version={"1.1.2",{2026,10,28}};
 xAct`xCPS`$xTensorVersionExpected={"1.1.4",{2020,2,16}};
 
 
 (* ::Chapter:: *)
-(*1. Initialization *)
+(*0. Initialization *)
 
 
 (* ::Section:: *)
-(*1.1. GPL*)
+(*0.0. GPL*)
 
 
 (* ::Input::Initialization:: *)
@@ -80,7 +80,7 @@ You should have received a copy of the GNU General Public License along with thi
 
 
 (* ::Section:: *)
-(*1.2. Info package*)
+(*0.0. Info package*)
 
 
 (* ::Input::Initialization:: *)
@@ -118,7 +118,7 @@ You should have received a copy of the GNU General Public License along with thi
 
 
 (* ::Section:: *)
-(*1.3. Begin package*)
+(*0.0. Begin package*)
 
 
 (* ::Text:: *)
@@ -189,11 +189,11 @@ Print[xAct`xCore`Private`bars]];
 
 
 (* ::Section:: *)
-(*1.4. Usage messages*)
+(*0.0. Usage messages*)
 
 
 (* ::Subsection:: *)
-(*1.4.1. Functions*)
+(*0.0.0. Functions*)
 
 
 AddVariationalRelation::usage="AddVariationalRelation[masterTensor -> dependentTensor] adds a variational dependency to the global $VariationalGraph.";
@@ -202,7 +202,7 @@ CoefficientsOfVVF::usage="CoefficientsOfVVF[VVF] returns the coefficients associ
 
 ComponentsOfGeneralizedVVF::usage="ComponentsOfGeneralizedVVF[GVVF] returns the list of components of the generalized variational vector field 'GVVF' (the 'directions' of 'GVVF' in the space of fields).";
 
-ComponentsOfVVF::usage="ComponentsOfVVF[VVF] returns the list of components of the generalized variational vector field 'VVF' (the 'directions' of 'VVF' in the space of tensors).";
+ComponentsOfVVF::usage="ComponentsOfVVF[VVF] returns the list of components of the variational vector field 'VVF' (the 'directions' of 'VVF' in the space of tensors).";
 
 CovDOfNormal::usage="CovDOfNormal[n] returns the covariant derivative associated with the normal vector 'n'.";
 
@@ -227,7 +227,7 @@ DiscardTotalDerivative::usage="DiscardTotalDerivative[expr] removes all total de
 DivergenceQ::usage="
 DivergenceQ[metric, option][Lagrangian] checks whether the scalar expression 'expr' is a total divergence with respect to the Levi-Civita connection of 'g' (see DivergenceQ).\n
 DivergenceQ[metric, der, option][Lagrangian] checks whether the scalar expression 'expr' is a total divergence with respect to the CovD 'der'\n
-DivergenceQ[{metric, LC}, der, option][Lagrangian] checks whether the scalar expression 'expr' is a total divergence with respect to 'der'. 'metric' is an auxiliary metric and LC its associated Levi-Civitta connection (possibly extended to act over the same bundles as 'der').
+DivergenceQ[{metric, LC}, der, option][Lagrangian] checks whether the scalar expression 'expr' is a total divergence with respect to 'der'. 'metric' is an auxiliary metric and LC its associated Levi-Civita connection (possibly extended to act over the same bundles as 'der').
 - Options:
   * CheckZero->False: If True, DivergenceQ uses === instead of == to check if the expressions vanish."
   
@@ -248,6 +248,7 @@ EOMOf1Form::usage="EOMOf1Form[HeadOfTensor, der][dlLagrangian] extracts the equa
 ExpandVertDiff::usage="ExpandVertDiff[options][expr] expands the vertical exterior derivatives appearing in 'expr'.
 - Options:
   * SeparateMetric->True
+  * SeparateDir->True
   * Explode->True
   * ExpandVertDiffCovD->True
   * ExpandVertDiffLieD->True
@@ -278,15 +279,15 @@ FindPotentialGradient[metric, iteration][expr, optionalfunctions]=FindPotentialG
 
 FirstVariation::usage="FirstVariation[tensors, der, options][Lagrangian] is equivalent to FirstVariationOf1Form[tensors, der, options][VertDiff@Lagrangian].";
 
-FirstVariationOf1Form::usage="FirstVariationOf1Form[tensors, der, options][dlLagrangian] computes the first variation of a dlLagrangian with respect to tensors using der to 'integrate by parts' (Leibniz rule) y keeping the total derivative term TotalDerivative[der][\[CapitalTheta]].";
+FirstVariationOf1Form::usage="FirstVariationOf1Form[tensors, der, options][dlLagrangian] computes the first variation of a dlLagrangian with respect to tensors using der to 'integrate by parts' (Leibniz rule) and keeping the total derivative term TotalDerivative[der][\[CapitalTheta]].";
 
 FunctionOfPartialPartial::usage="FunctionOfPartialPartial[PartialPartialTensor] returns the scalar function associated with 'PartialPartialTensor'.";
 
 GeneralizedVVFQ::usage="GeneralizedVVFQ[GVVF] checks if 'GVVF' has been defined as a generalized variational vector field.";
 
-GenerateExpandVertDiffRule::usage="GenerateExpandVertDiffRule[{dltensor, expansion}, options] generates the expansion rule dltensor->expansion dos 'dltensor' to be used by ExpandVertDiff. It checks if VertDeg match and if the indices are in the natural position before creating the rule (it can be deactivated with the option CheckGenerateExpandVertDiffRule->False).";
+GenerateExpandVertDiffRule::usage="GenerateExpandVertDiffRule[{dltensor, expansion}, options] generates the expansion rule dltensor->expansion for 'dltensor' to be used by ExpandVertDiff. It checks if VertDeg match and if the indices are in the natural position before creating the rule (it can be deactivated with the option CheckGenerateExpandVertDiffRule->False).";
 
-KretschmannToRiemann::usage = "KretschmannToRiemann[expr] substitutes the Krestchmann tensors for the 'square' of the Riemann tensor.";
+KretschmannToRiemann::usage = "KretschmannToRiemann[expr] substitutes the Kretschmann scalars by the 'square' of the Riemann tensor.";
 
 LagrangianQ::usage="LagrangianQ[expr] verifies whether 'expr' is a scalar with zero vertical degree.";
 
@@ -305,7 +306,7 @@ SymmetryPotential::usage="SymmetryPotential[vvf][der][Lagrangian] computes the N
 NoetherSymmetryQ::usage="
 NoetherSymmetryQ[vvf][metric, option][Lagrangian] checks whether the variational vector field 'vvf' is a Noether symmetry of 'Lagrangian' with respect to the Levi-Civita connection of 'g' (see DivergenceQ).\n
 NoetherSymmetryQ[vvf][metric, der, option][Lagrangian] checks whether the variational vector field 'vvf' is a Noether symmetry of 'Lagrangian' with respect to the CovD 'der'\n
-NoetherSymmetryQ[vvf][{metric, LC}, der, option][Lagrangian] checks whether the scalar expression 'expr' is a total divergence with respect to 'der'. 'metric' is an auxiliary metric and LC its associated Levi-Civitta connection (possibly extended to act over the same bundles as 'der').
+NoetherSymmetryQ[vvf][{metric, LC}, der, option][Lagrangian] checks whether the scalar expression 'expr' is a total divergence with respect to 'der'. 'metric' is an auxiliary metric and LC its associated Levi-Civita connection (possibly extended to act over the same bundles as 'der').
 - Options:
   * CheckZero->False: If True, DivergenceQ uses === instead of == to check if the expressions vanish.";
 
@@ -367,7 +368,7 @@ TotalDerivativeOfNormal::usage="TotalDerivativeOfNormal[expr] rewrites expressio
 
 TotalDerivativePotential::usage="TotalDerivativePotential[der, iteration][expr] attempts to find a potential for the total derivative 'expr'.";
 
-TotalDerivativeQ::usage="TotalDerivativeQ[expr] returns True if 'expr' is a total derivative.";
+TotalDerivativeQ::usage="TotalDerivativeQ[expr] returns True if 'expr' is wrapped on a total derivative header.";
 
 TotalDerivativeToCovD::usage="TotalDerivativeToCovD[expr] rewrites total derivatives into covariant derivatives.";
 
@@ -418,7 +419,7 @@ ZeroVertDegQ::usage = "ZeroVertDegQ[expr] returns True if the vertical degree of
 
 
 (* ::Subsection:: *)
-(*1.4.2. Constants*)
+(*0.0.0. Constants*)
 
 
 $GeneralizedVVF::usage = "$GeneralizedVVF is the list of generalized variational vector fields (GVVF) defined within the session.";
@@ -459,14 +460,14 @@ $VertExactForms::usage = "$VertExactForms returns the list of tensors defined in
 
 
 (* ::Subsection:: *)
-(*1.4.3. Options*)
+(*0.0.0. Options*)
 
 
 Both::usage = "Both is a possible value for the Directed option in VariationalRelationsOf. It specifies that both inward and outward variational dependencies should be considered.";
 
 CheckGenerateExpandVertDiffRule::usage = "CheckGenerateExpandVertDiffRule is an option for GenerateExpandVertDiffRule. If True, the vertical degree and index positions are validated; if False, the rule is generated without checks.";
 
-CheckZero::usage = "CheckZero is an option for DivergenceQ. When set to True, SameQ (===) is used to check if the equations of motion vanish (hence returnin either True or False); when False, Equal (==) is used possibly returning some unevaluated boolean conditions.";
+CheckZero::usage = "CheckZero is an option for DivergenceQ. When set to True, SameQ (===) is used to check if the equations of motion vanish (hence returning either True or False); when False, Equal (==) is used possibly returning some unevaluated boolean conditions.";
 
 ConstantTensors::usage = "ConstantTensors is an option for ExpandVertDiff and related functions. It lists tensors to be treated as variationally constant, meaning their vertical exterior derivative (VertDiff) is assumed to vanish.";
 
@@ -508,7 +509,7 @@ VanishOverOtherForms::usage = "VanishOverOtherForms is an option for DefGenerali
 
 
 (* ::Subsection:: *)
-(*1.4.4. Filter types*)
+(*0.0.0. Filter types*)
 
 
 NonZeroVertDeg::usage = "NonZeroVertDeg is a type that represents tensors with nonzero vertical degree. It can be used with FindAllOfType to extract such tensors from expressions.";
@@ -521,18 +522,18 @@ ZeroVertDeg::usage = "ZeroVertDeg is a type that represents tensors with vertica
 
 
 (* ::Section:: *)
-(*1.5. Begin private*)
+(*0.0. Begin private*)
 
 
 Begin["xAct`xCPS`Private`"]
 
 
 (* ::Chapter:: *)
-(*2. Initial definitions*)
+(*0. Initial definitions*)
 
 
 (* ::Section:: *)
-(*2.1. Constants*)
+(*0.0. Constants*)
 
 
 (* Constants *)
@@ -579,11 +580,11 @@ InstallInputAlias["ww", "\:2a55"];
 
 
 (* ::Section:: *)
-(*2.2. WWedge product*)
+(*0.0. WWedge product*)
 
 
 (* ::Subsection:: *)
-(*2.2.1. Definition*)
+(*0.0.0. Definition*)
 
 
 (* Definition of WWedge as a DefProduct *)
@@ -619,7 +620,7 @@ Protect[WWedge];
 
 
 (* ::Subsection:: *)
-(*2.2.2. Vertical degree*)
+(*0.0.0. Vertical degree*)
 
 
 (* This prevents to assign Zero to HoldForm[tensor] *)
@@ -637,7 +638,7 @@ VertDeg[HoldPattern[der_?CovDQ[ind_][Keep[expr_]]]]:=VertDeg[expr]
 
 
 (* ::Subsection:: *)
-(*2.2.3. ZeroVertDegQ and NonZeroVertDegQ*)
+(*0.0.0. ZeroVertDegQ and NonZeroVertDegQ*)
 
 
 ZeroVertDegQ[x_HoldForm]:=HoldForm[ZeroVertDegQ@@x]
@@ -648,21 +649,21 @@ Protect[ZeroVertDegQ,NonZeroVertDegQ];
 
 
 (* ::Subsection:: *)
-(*2.2.4. VertExactHeadQ*)
+(*0.0.0. VertExactHeadQ*)
 
 
 VertExactHeadQ[_]:=False; (* It will be set true for specific cases *)
 
 
 (* ::Subsection:: *)
-(*2.2.5. VertExactHeadQ*)
+(*0.0.0. VertExactQ*)
 
 
 VertExactQ[tensor_?VertExactHeadQ[inds___]]/;SlotsOfTensor[tensor]===xAct`xTensor`Private`SignedVBundleOfIndex/@{inds}:=True; (* A tensor defined as VertExact with the right indices *)
 
 
 (* ::Subsection:: *)
-(*2.2.6. CTensors and xCoba (not fully tested, to be tested for future versions)*)
+(*0.0.0. CTensors and xCoba (not fully tested, to be tested for future versions)*)
 
 
 (* ::Input:: *)
@@ -681,11 +682,11 @@ res[left1,right1,left2,right2]/;FreeQ[res,$Failed]];
 
 
 (* ::Section:: *)
-(*2.3. Modifications and extensions to important xAct functions*)
+(*0.0. Modifications and extensions to important xAct functions*)
 
 
 (* ::Subsection:: *)
-(*2.3.1. Extend FindAllOfType*)
+(*0.0.0. Extend FindAllOfType*)
 
 
 Unprotect[FindAllOfType];
@@ -700,7 +701,7 @@ Protect[FindAllOfType];
 
 
 (* ::Subsection:: *)
-(*2.3.2. Modification to SeparateDir*)
+(*0.0.0. Modification to SeparateDir*)
 
 
 (* We change Times for WWedge *)
@@ -711,7 +712,51 @@ xAct`xTensor`Private`separateDir[expr_,Dir[v_]]:=Module[
 
 
 (* ::Subsection:: *)
-(*2.3.3. Modifications to LieD and LieDToCovD*)
+(*0.0.0. Modification to delta with Dir*)
+
+
+Unprotect@delta;
+
+delta[Dir[expr_],index_]/;Length@FindFreeIndices@expr===1:=ReplaceIndex[expr,FindFreeIndices[expr][[1]]->index]
+delta[index_,Dir[expr_]]/;Length@FindFreeIndices@expr===1:=ReplaceIndex[expr,FindFreeIndices[expr][[1]]->index]
+
+Protect@delta;
+
+
+(* ::Subsection:: *)
+(*0.0.0. ToCanonical with Dir indices*)
+
+
+NaturalTensorDirIndices[expr_]:=MapAll[Function[node,
+	Replace[node,{
+	(*Covariant derivative slots*)
+	HoldPattern[(cd_?CovDQ)[index_][operand_]]:>cd[If[DIndexQ[index],DownIndex[index],index]][operand],
+	(*Tensor slots*)
+	HoldPattern[(tensor_?xTensorQ)[inds___]]:>Module[
+		{
+		slots=SlotsOfTensor[tensor],
+		indices={inds}
+		},
+		If[Length[slots]=!=Length[indices]||!FreeQ[slots,_AnyIndices],Return[node]];
+		tensor@@MapThread[Function[{index,slot},If[DIndexQ[index]&&MetricsOfVBundle[VBundleOfIndex[index]]=!={},If[DownIndexQ[slot],DownIndex[index],UpIndex[index]],index]],{indices,slots}]
+		]
+	}]
+	],expr
+]
+	
+If[!TrueQ[$NaturalTensorDirPatchInstalled]&&FreeQ[DownValues[ToCanonical],NaturalTensorDirIndices], (* FreeQ guard: the flag is cleared when the package is reloaded *)
+	(
+	Unprotect[ToCanonical];
+	$ToCanonicalBeforeNaturalTensorDir=DownValues[ToCanonical];
+	DownValues[ToCanonical]=Prepend[DownValues[ToCanonical],HoldPattern[ToCanonical[expr_,opts:OptionsPattern[]]]:>Block[{$InsideNaturalTensorDirCanonicalization=True},ToCanonical[NaturalTensorDirIndices[expr],opts]]/;!TrueQ[$InsideNaturalTensorDirCanonicalization]&&!FreeQ[expr,_Dir]&&OptionValue[ToCanonical,{opts},UseMetricOnVBundle]===All];
+	Protect[ToCanonical];
+	$NaturalTensorDirPatchInstalled=True;
+	)
+]
+
+
+(* ::Subsection:: *)
+(*0.0.0. Modifications to LieD and LieDToCovD*)
 
 
 Unprotect[LieD];
@@ -746,7 +791,7 @@ Protect[LieD];
 
 
 (* ::Subsection:: *)
-(*2.3.4. Modification to Bracket and BracketToCovD*)
+(*0.0.0. Modification to Bracket and BracketToCovD*)
 
 
 (* \.08[v,v] is not necessarily zero, only for Even VertDeg *)
@@ -794,7 +839,7 @@ expr/. Bracket[v1_,v2_][a_]:>With[
 
 
 (* ::Subsection:: *)
-(*2.3.5. Extension to Validate*)
+(*0.0.0. Extension to Validate*)
 
 
 Unprotect[xAct`xTensor`Private`UncatchedValidate];
@@ -810,7 +855,7 @@ Protect[xAct`xTensor`Private`UncatchedValidate];
 
 
 (* ::Subsection:: *)
-(*2.3.6. Modification to ContractMetric*)
+(*0.0.0. Modification to ContractMetric*)
 
 
 xAct`xTensor`Private`differentexpressionsQ[expr1_WWedge,expr2_List]:=xAct`xTensor`Private`differentexpressionsQ[List@@expr1,expr2]
@@ -825,12 +870,12 @@ Module[{dm=der[met],result},
 (CM:xAct`xTensor`Private`ContractMetric1[{od_,aud_},{metric_,nv_}])[rest_. HoldPattern[WWedge[expr2__,der_?FirstDerQ[expr1_]]]met:metric_[b_,c_]]:=
 	Module[{dm=der[met],result},
 	If[(od||dm===0)&&xAct`xTensor`Private`differentexpressionsQ[result=CM[expr1 met],{expr1,met}],
-	rest WWedge[expr2,CM[der[result]]]-rest WWedge[expr2,CM[dm expr1]],rest WWedge[CM[expr2,met der[expr1]]]
+	rest WWedge[expr2,CM[der[result]]]-rest WWedge[expr2,CM[dm expr1]],rest WWedge[expr2,CM[met der[expr1]]]
 	]]/;(MemberQ[FindFreeIndices[expr1],ChangeIndex[c]|ChangeIndex[b]]&&Head[expr1]=!=metric)
 
 
 (* ::Subsection:: *)
-(*2.3.7. Modification to ContractDir*)
+(*0.0.0. Modification to ContractDir*)
 
 
 (CM:xAct`xTensor`Private`ContractDir1[vector_,od_])[rest1_. HoldPattern[WWedge[rest2___,vector_[a_],rest3___,tensor_?xTensorQ[indsL___,b_,indsR___],rest4___]]]:=(-1)^(VertDeg[vector[a]]VertDeg[rest3]) CM[rest1 WWedge[rest2,rest3,tensor[indsL,Dir[vector[a]],indsR],rest4]]/;PairQ[a,b]
@@ -846,14 +891,14 @@ Module[{dm=der[met],result},
 
 
 (* ::Subsection:: *)
-(*2.3.8. Modification to SeparateMetric*)
+(*0.0.0. Modification to SeparateMetric*)
 
 
-SubValues[SeparateMetric]={HoldPattern[SeparateMetric[args___][HoldPattern[VertInt[arg1_][arg2_]]]]:>VertInt[arg1][SeparateMetric[args][arg2]]}~Join~(SubValues@SeparateMetric);
+SubValues[SeparateMetric]={HoldPattern[SeparateMetric[args___][HoldPattern[VertInt[arg1_][arg2_]]]]:>VertInt[arg1][SeparateMetric[args][arg2]]}~Join~DeleteCases[SubValues@SeparateMetric,_?(!FreeQ[#,VertInt]&)]; (* DeleteCases keeps this idempotent under reloading *)
 
 
 (* ::Subsection:: *)
-(*2.3.9. Modification to WeightOf*)
+(*0.0.0. Modification to WeightOf*)
 
 
 Unprotect[WeightOf];
@@ -868,7 +913,7 @@ Protect[WeightOf];
 
 
 (* ::Subsection:: *)
-(*2.3.10. Modification to MakeDaggerSymbol*)
+(*0.0.0. Modification to MakeDaggerSymbol*)
 
 
 Unprotect[MakeDaggerSymbol];
@@ -877,7 +922,7 @@ Protect[MakeDaggerSymbol];
 
 
 (* ::Subsection:: *)
-(*2.3.11. Modifications to IndexCoefficient*)
+(*0.0.0. Modifications to IndexCoefficient*)
 
 
 Unprotect[IndexCoefficient];
@@ -915,7 +960,7 @@ Protect[IndexCoefficient];
 
 
 (* ::Subsection:: *)
-(*2.3.12. Modifications to Explode*)
+(*0.0.0. Modifications to Explode*)
 
 
 Unprotect[Explode];
@@ -925,7 +970,7 @@ Protect[Explode];
 
 
 (* ::Subsection:: *)
-(*2.3.13. Modifications to Implode*)
+(*0.0.0. Modifications to Implode*)
 
 
 Unprotect[Implode];
@@ -935,7 +980,7 @@ Protect[Implode];
 
 
 (* ::Subsection:: *)
-(*2.3.14. Modifications to MakeLinearDerivative*)
+(*0.0.0. Modifications to MakeLinearDerivative*)
 
 
 xAct`xTensor`Private`MakeLinearDerivative[{covdL_,covdR_},leibnitz_]:=(
@@ -950,7 +995,7 @@ covdL[list_List]:=Map[covdR,list];
 
 
 (* ::Subsection:: *)
-(*2.3.15. Modifications to BreakChristoffel (makeChristoffelRule)*)
+(*0.0.0. Modifications to BreakChristoffel (makeChristoffelRule)*)
 
 
 ChristoffelAUX[PD]:=Zero
@@ -987,7 +1032,7 @@ breakdlChristoffel[covd1_,covd2_,covd_][a_,b_,c_]:=If[Length@DeleteDuplicates[VB
 
 
 (* ::Subsection:: *)
-(*2.3.16. Modifications to ChangeTorsion*)
+(*0.0.0. Modifications to ChangeTorsion*)
 
 
 xAct`xTensor`Private`makeChangeTorsionRule[covd2_][covd1_]:=
@@ -1004,11 +1049,11 @@ changedlTorsion[covd1_,covd2_][a_,b_,c_]:=With[{chr=HeadOfTensor[Christoffel[cov
 
 
 (* ::Subsection:: *)
-(*2.3.17. Modifications to ChangeCurvature*)
+(*0.0.0. Modifications to ChangeCurvature*)
 
 
 (* ::Subsubsection:: *)
-(*2.3.17.1. Riemann*)
+(*0.0.0.0. Riemann*)
 
 
 (* With no need of a metric. riemann can be either Riemann or FRiemann. We have to be careful since dlRiemann[-a,-b,-c,-d]=!=VertDiff[Riemann[-a,-b,-c,-d]] *)
@@ -1060,7 +1105,7 @@ xAct`xTensor`Private`makeChangeRiemannRule[covd2_,{tmetric_,vmetric_,vdagmetric_
 
 
 (* ::Subsubsection:: *)
-(*2.3.17.2. Ricci*)
+(*0.0.0.0. Ricci*)
 
 
 changedlRicci[covd1_,covd2_,_][-c_Symbol,-b_Symbol]:=
@@ -1089,7 +1134,7 @@ xAct`xTensor`Private`makeChangeRicciRule[covd2_,metric_][covd1_]:=With[{ricci=Ri
 
 
 (* ::Subsubsection:: *)
-(*2.3.17.3. RicciScalar*)
+(*0.0.0.0. RicciScalar*)
 
 
 changedlRicciScalar[covd1_,covd2_,metricofcovd1_][]:=Module[
@@ -1110,7 +1155,7 @@ xAct`xTensor`Private`makeChangeRicciScalarRule[covd2_,metricofcovd1_][covd1_]:=W
 
 
 (* ::Subsection:: *)
-(*2.3.18. Modifications to Keep, ToCanonical, ContractMetric, SymmetryOf, ScreenDollarIndices and FindIndices*)
+(*0.0.0. Modifications to Keep, ToCanonical, ContractMetric, SymmetryOf, ScreenDollarIndices and FindIndices*)
 
 
 (* TODO: Is this a good idea? It allows to handle Keep betten within xAct *)
@@ -1121,8 +1166,8 @@ ToCanonical[HoldPattern[Keep[expr_]]]:=Keep[ToCanonical[expr]]
 ToCanonical[HoldPattern[der_?CovDQ[ind_][expr_Keep]]]:=der[ind][Keep[ToCanonical[expr]]]
 ToCanonical[expr_And]:=And@@((List@@expr)//Sort//ToCanonical)
 ToCanonical[expr_Or]:=Or@@((List@@expr)//Sort//ToCanonical)
-PrependTo[DownValues[ContractMetric],HoldPattern[ContractMetric[expr_And,m_]]:>And@@(ContractMetric[#,m]&/@(List@@expr))];
-PrependTo[DownValues[ContractMetric],HoldPattern[ContractMetric[expr_Or,m_]]:>Or@@(ContractMetric[#,m]&/@(List@@expr))];
+If[FreeQ[DownValues[ContractMetric],Verbatim[Blank[And]]],PrependTo[DownValues[ContractMetric],HoldPattern[ContractMetric[expr_And,m_]]:>And@@(ContractMetric[#,m]&/@(List@@expr))]];
+If[FreeQ[DownValues[ContractMetric],Verbatim[Blank[Or]]],PrependTo[DownValues[ContractMetric],HoldPattern[ContractMetric[expr_Or,m_]]:>Or@@(ContractMetric[#,m]&/@(List@@expr))]];
 ScreenDollarIndices[expr_And]:=ScreenDollarIndices/@expr
 ScreenDollarIndices[expr_Or]:=ScreenDollarIndices/@expr
 SymmetryOf[HoldPattern[Keep[expr_]]]:=SymmetryOf[expr]
@@ -1132,7 +1177,7 @@ Protect[ToCanonical,Keep,FindIndices,SymmetryOf,ContractMetric,ScreenDollarIndic
 
 
 (* ::Subsection:: *)
-(*2.3.19. Modification to Grade (for InertHeads)*)
+(*0.0.0. Modification to Grade (for InertHeads)*)
 
 
 Unprotect[Grade];
@@ -1142,19 +1187,20 @@ Grade[xAct`xTensor`Private`ih:_?InertHeadQ[__],xAct`xTensor`Private`prod_?Graded
 Grade[xAct`xTensor`Private`expr_,xAct`xTensor`Private`prod_?ProductQ]=.
 
 Grade/:Grade[HoldPattern[xAct`xTensor`Private`TMPChristoffel[expr_]],WWedge]:=VertDeg[expr] 
+Grade[projector_?InertHeadQ[expr_],WWedge]/;DefInfo[projector]==={"projector inert-head",""}:=VertDeg[expr]
 
 Grade[xAct`xTensor`Private`ih:_?InertHeadQ[__],xAct`xTensor`Private`prod_?GradedProductQ]:=Throw[Message[Grade::unknown,"grade of inert-head expression",xAct`xTensor`Private`ih]]
 Grade[xAct`xTensor`Private`expr_,xAct`xTensor`Private`prod_?ProductQ]:=0
 
-Protect \.08[Grade];
+Protect[Grade];
 
 
 (* ::Section:: *)
-(*2.4. Vertical operators*)
+(*0.0. Vertical operators*)
 
 
 (* ::Subsection:: *)
-(*2.4.1. Graded derivative*)
+(*0.0.0. Graded derivative*)
 
 
 GradeOfDer[head_[v_,rest___],WWedge]:=GradeOfDer[head,WWedge]+VertDeg[v];
@@ -1212,7 +1258,7 @@ MakeDerivation[head_,derL_,derR_,prod_,dergrade_]:=(
 
 
 (* ::Subsection:: *)
-(*2.4.2. Definition vertical exterior derivative (VertDiff)*)
+(*0.0.0. Definition vertical exterior derivative (VertDiff)*)
 
 
 DefGradedDer[VertDiff,WWedge,+1,PrintAs->$SymbolVerticalExteriorDerivative];
@@ -1275,7 +1321,7 @@ Protect[VertDiff];
 
 
 (* ::Subsection:: *)
-(*2.4.3. Definition vertical Interior derivative (VertInt)*)
+(*0.0.0. Definition vertical Interior derivative (VertInt)*)
 
 
 DefGradedDer[VertInt[v_],WWedge,-1,PrintAs->$SymbolVertInt];
@@ -1326,7 +1372,7 @@ Protect[VertInt];
 
 
 (* ::Subsection:: *)
-(*2.4.4. Definition vertical Lie derivative (VertLie)*)
+(*0.0.0. Definition vertical Lie derivative (VertLie)*)
 
 
 DefGradedDer[VertLie[v_],WWedge,0,PrintAs->$SymbolVertLie];
@@ -1367,7 +1413,7 @@ VertLie[c_?ConstantQ vvf1_][expr_]:=c VertLie[vvf1][expr]
 
 
 (* ::Subsection:: *)
-(*2.4.5. Definition vertical Lie bracket (VertBracket)*)
+(*0.0.0. Definition vertical Lie bracket (VertBracket)*)
 
 
 VertDeg[VertBracket[vvf1_,vvf2_]]:=VertDeg[vvf1]+VertDeg[vvf2]
@@ -1389,7 +1435,7 @@ PrintAs[VertBracket[vvf1__,vvf2__]]^:=Block[{$WarningFrom="Bracket Formatting"},
 
 
 (* ::Subsection:: *)
-(*2.4.6. Vertical operators and CTensors (not fully tested, to be tested for future versions)*)
+(*0.0.0. Vertical operators and CTensors (not fully tested, to be tested for future versions)*)
 
 
 Unprotect[VertDiff,VertInt,VertLie];
@@ -1402,7 +1448,7 @@ Protect[VertDiff,VertInt,VertLie,VertBracket];
 
 
 (* ::Subsection:: *)
-(*2.4.7. Relations between vertical operators*)
+(*0.0.0. Relations between vertical operators*)
 
 
 (*Cartan identity:*) (* Careful: Not always true. As far as I know, there is no way to check within xAct *)
@@ -1454,11 +1500,11 @@ Protect[SortVertOperators,VertBracketToVertLie,VertCartanMagicFormula];
 
 
 (* ::Section:: *)
-(*2.5. Auxiliary functions*)
+(*0.0. Auxiliary functions*)
 
 
 (* ::Subsection:: *)
-(*2.5.1. SetSigns*)
+(*0.0.0. SetSigns*)
 
 
 symbolNames=Replace[First@OwnValues[$ConstantSymbols],HoldPattern[_:>list_]:>Map[HoldForm,Unevaluated[list]]];
@@ -1479,7 +1525,7 @@ Protect[SetSigns,$NamesOfSigns,$ValuesOfSigns];
 
 
 (* ::Subsection:: *)
-(*2.5.2. UnDefConstantsExceptSigns*)
+(*0.0.0. UnDefConstantsExceptSigns*)
 
 
 UnDefConstantsExceptSigns:=Catch@Module[{symbolNames,stringNames,ListOfOtherConstants},
@@ -1498,19 +1544,19 @@ UnDefConstantsExceptSigns:=Catch@Module[{symbolNames,stringNames,ListOfOtherCons
 
 
 (* ::Subsection:: *)
-(*2.5.3. xActQ*)
+(*0.0.0. xActQ*)
 
 
 xActQ[x_]:=ConstantSymbolQ[x]||CovDQ[x]||InertHeadQ[x]||ManifoldQ[x]||MappingQ[x]||ParameterQ[x]||ScalarFunctionQ[x]||VBundleQ[x]||xTensorQ[x]||AbstractIndexQ[x]
 
 
 (* ::Subsection:: *)
-(*2.5.4. ResetSession*)
+(*0.0.0. ResetSession*)
 
 
 Options[ResetSession]:={UndefInfo->False,Signs->1};
 
-(* I am sure that there are much better ways to define this function. ResetSession undefines everything with some order but not much. Quiet is used to avoid the error messages *) 
+(* I am sure that there are much better ways to define this function. ResetSession undefines everything with some order but not much. Quiet is used to avoid the error messages. Maybe protect some objects defined during the charge of the packages (like Wedge and WWedge) and undef everything defined during the session *) 
 
 ResetSession[opt:OptionsPattern[Options[ResetSession]]]:=Module[{originalUndefInfo=$UndefInfoQ,symbolNames,stringNames,ListOfOtherConstants,listOfNonxActSymbols,listOfNonxActSymbolsWithOwnValues,brokenSymbols},
 	
@@ -1583,7 +1629,7 @@ Protect[ResetSession];
 
 
 (* ::Subsection:: *)
-(*2.5.5. MakePattern*)
+(*0.0.0. MakePattern*)
 
 
 (* Function to make patterns for symbol matching *)
@@ -1594,13 +1640,7 @@ On[RuleDelayed::rhs]
 
 
 (* ::Subsection:: *)
-(*2.5.6. TensorWithIndices*)
-
-
-ChristoffelAUX[PD]:=Zero
-ChristoffelAUX[PD,PD]:=Zero
-AChristoffelAUX[PD]:=Zero
-AChristoffelAUX[PD,PD]:=Zero
+(*0.0.0. TensorWithIndices*)
 
 
 (* Fills the slots of tensors with the correct indices *)
@@ -1664,7 +1704,7 @@ Protect[TensorWithIndices];
 
 
 (* ::Subsection:: *)
-(*2.5.7. DeleteDuplicatesTensors*)
+(*0.0.0. DeleteDuplicatesTensors*)
 
 
 (* This function checks the Heads and removes repeated ones (regardless of the indices *)
@@ -1674,7 +1714,7 @@ Protect[DeleteDuplicatesTensors];
 
 
 (* ::Subsection:: *)
-(*2.5.8. HeadOfTensorExtended*)
+(*0.0.0. HeadOfTensorExtended*)
 
 
 (* Extracts the head of a tensor even if it is zero *)
@@ -1689,7 +1729,7 @@ Protect[HeadOfTensorExtended];
 
 
 (* ::Subsection:: *)
-(*2.5.9. CountCovD*)
+(*0.0.0. CountCovD*)
 
 
 (* Counts the highest number of nested derivatives in a monomial *)
@@ -1700,7 +1740,7 @@ CountCovD[der_?CovDQ][expr_]/;FreeQ[expr,Plus]:=0
 
 
 (* ::Subsection:: *)
-(*2.5.10. GradedBubble*)
+(*0.0.0. GradedBubble*)
 
 
 (*Moves element at position pos to position target by adjacent swaps, tracking Koszul sign*)
@@ -1717,7 +1757,7 @@ GradedBubble[list_List,pos_Integer,target_Integer]:=Module[{currentList=list,sig
 
 
 (* ::Subsection:: *)
-(*2.5.11. GradedSort*)
+(*0.0.0. GradedSort*)
 
 
 (*\[HorizontalLine] GradedSort a list using GradedBubble *)
@@ -1734,7 +1774,7 @@ GradedSort[fields_List]:=Module[{list=fields,sign=1,n=Length[fields],result},
 
 
 (* ::Subsection:: *)
-(*2.5.12. splitList*)
+(*0.0.0. splitList*)
 
 
 (* splitList takes the list LIST of elements and a list of orders ORDERS (one for each element of the list, they can mean anything), and reorders LIST such that the factor with the highest order appears last.
@@ -1780,7 +1820,7 @@ splitList[list_List,orders_List,option:OptionsPattern[Options[DivisionWWedge]]]:
 
 
 (* ::Subsection:: *)
-(*2.5.13. splitFactors*)
+(*0.0.0. splitFactors*)
 
 
 (* Converts a product of WWedge and Times into a list *) 
@@ -1788,7 +1828,7 @@ splitFactors[expr_]:=If[Head[expr]===WWedge||Head[expr]===Times,splitFactors/@Li
 
 
 (* ::Subsection:: *)
-(*2.5.14. PositionOfElement*)
+(*0.0.0. PositionOfElement*)
 
 
 PositionOfElement::WrongDivision="Wrong WWedge division";
@@ -1800,11 +1840,11 @@ PositionOfElement[list_List,elem_,option:OptionsPattern[Options[DivisionWWedge]]
 
 
 (* ::Subsection:: *)
-(*2.5.15. PositionOfElement*)
+(*0.0.0. PositionOfElement*)
 
 
 (* ::Subsection:: *)
-(*2.5.16. adding*)
+(*0.0.0. adding*)
 
 
 (* Allows to sum the elements of a list. If the expression is not a list but a single element, it returns the element. Notice that Total[v1[a,b]] doesn't work as expected. *)
@@ -1812,7 +1852,7 @@ adding[x_List]:=Total[Flatten[{x}]]
 
 
 (* ::Subsection:: *)
-(*2.5.17. SumToList*)
+(*0.0.0. SumToList*)
 
 
 (* Converts a sum into a list (if there is only one term, it turns it into a list as well) *)
@@ -1821,7 +1861,7 @@ SumToList[x_]:=Flatten[{x}]
 
 
 (* ::Subsection:: *)
-(*2.5.18. DivisionWWedge*)
+(*0.0.0. DivisionWWedge*)
 
 
 Options[DivisionWWedge]:={ReturnZeroOrError->Error};
@@ -1836,11 +1876,11 @@ DivisionWWedge[expr_,elem_,option:OptionsPattern[Options[DivisionWWedge]]]:=With
 
 
 (* ::Subsection:: *)
-(*2.5.19. Generate tensors' names*)
+(*0.0.0. Generate tensors' names*)
 
 
 (* ::Subsubsection:: *)
-(*2.5.19.1. GenerateDiffName*)
+(*0.0.0.0. GenerateDiffName*)
 
 
 (* This function generates the names and PrintAs of dltensors *) 
@@ -1864,7 +1904,7 @@ GenerateDiffName[form_,opts:OptionsPattern[Options[GenerateDiffName]]]:=Module[{
 
 
 (* ::Subsubsection:: *)
-(*2.5.19.2. GenerateVariationalName*)
+(*0.0.0.0. GenerateVariationalName*)
 
 
 $RemoveParenthesesPrintAs:=True;
@@ -1893,7 +1933,7 @@ GenerateVariationalName[tensor_,opts:OptionsPattern[Options[GenerateVariationalN
 
 
 (* ::Subsubsection:: *)
-(*2.5.19.3. GeneratePartialPartialName*)
+(*0.0.0.0. GeneratePartialPartialName*)
 
 
 ConsecutiveCounts[list_]:={#[[1]],Length[#]}&/@Split[Flatten[{list}]]
@@ -1922,7 +1962,7 @@ GeneratePartialPartialName[function_,tensors_,opts:OptionsPattern[Options[Genera
 
 
 (* ::Subsection:: *)
-(*2.5.20. MakeVertRule*)
+(*0.0.0. MakeVertRule*)
 
 
 (* This function creates a rule and the corresponding rule for their dltensors (linearized rule) *)
@@ -1940,7 +1980,7 @@ Protect[MakeVertRule];
 
 
 (* ::Subsection:: *)
-(*2.5.21. FilterVertExpand*)
+(*0.0.0. FilterVertExpand*)
 
 
 (* FilterVertExpand takes a dltensor, the formula to expand dltensor and some options that indicates if it should expand it, leave it as is, or set to zero *)
@@ -1957,7 +1997,8 @@ FilterVertExpand[dltensor_,options:OptionsPattern[Options[ExpandVertDiff]]][expa
 		dltensor,
 		Flatten[{OptionValue[HoldExpandVertDiff]/. CheckOptions[options] /. Options[ExpandVertDiff]}], (* To allow to input lists or single elements *)
 		Flatten[{OptionValue[ConstantTensors]/. CheckOptions[options] /. Options[ExpandVertDiff]}],
-		Flatten[{OptionValue[NonConstantTensors]/. CheckOptions[options] /. Options[ExpandVertDiff]}]
+		Flatten[{OptionValue[NonConstantTensors]/. CheckOptions[options] /. Options[ExpandVertDiff]}],
+		FilterRules[Flatten[{options}],Except[HoldExpandVertDiff|ConstantTensors|NonConstantTensors]] (* The remaining options are propagated to the recursive expansion *)
 	][expandedformula]; 
 
 (* Given a dl-tensor and its expansion formula, decide:
@@ -1966,24 +2007,24 @@ FilterVertExpand[dltensor_,options:OptionsPattern[Options[ExpandVertDiff]]][expa
      3. Base case      \[RightArrow] dltensor[inds] itself
      4. Otherwise      \[RightArrow] recursively expand the expansion formula *)
 
-FilterVertExpandParsedOptions[dltensor_[inds___], holdList_, constantList_, nonConstantList_][expandedformula_] := 
-  Which[VariationallyConstantQ[constantList, nonConstantList][dltensor[inds]],0,
+FilterVertExpandParsedOptions[dltensor_[inds___],holdList_,constantList_,nonConstantList_,otherOptions_List:{}][expandedformula_] := 
+  Which[VariationallyConstantQ[constantList,nonConstantList][dltensor[inds]],0,
     VertDiffOfTensorToHoldQ[holdList][dltensor[inds]],dltensor[inds],
     expandedformula === dltensor[inds],dltensor[inds],
-    True,expandedformula // ExpandVertDiff[HoldExpandVertDiff -> holdList,ConstantTensors -> constantList,NonConstantTensors -> nonConstantList]
+    True,expandedformula // ExpandVertDiff[Sequence@@otherOptions,HoldExpandVertDiff -> holdList,ConstantTensors -> constantList,NonConstantTensors -> nonConstantList]
   ]
 
 
 (* ::Chapter:: *)
-(*3. Variational relations*)
+(*0. Variational relations*)
 
 
 (* ::Section:: *)
-(*3.1. Initial graph functions (independent of xAct)*)
+(*0.0. Initial graph functions (independent of xAct)*)
 
 
 (* ::Subsection:: *)
-(*3.1.1. nonConstantVertexQ*)
+(*0.0.0. nonConstantVertexQ*)
 
 
 (* Given a graph and edges, it checks if any of the edges is not in the graph *)
@@ -1992,26 +2033,26 @@ nonConstantVertexQ[subgraph_,IncomingEdges_]:=AnyTrue[IncomingEdges,!EdgeQ[subgr
 
 
 (* ::Subsection:: *)
-(*3.1.2. Propagation of constant through the graph*)
+(*0.0.0. Propagation of constant through the graph*)
 
 
 (* ::Subsubsection:: *)
-(*3.1.2.1. GenerateConstantGraph*)
+(*0.0.0.0. GenerateConstantGraph*)
 
 
 (* This function creates the graph formed by constant nodes and edges from  the constant relation (unless the constantedges are not in graph) *)
 (* VertexOutComponentGraph[graph,listOfInitialConstantVertices] generates the subgraph of all the vertices affected by the initial constant vertices *)
-GenerateConstantGraph[graph_, listOfInitialConstantVertices_List] := 
- Module[{validVertices=Intersection[VertexList[graph], listOfInitialConstantVertices]},
+GenerateConstantGraph[graph_,listOfInitialConstantVertices_List] := 
+ Module[{validVertices=Intersection[VertexList[graph],listOfInitialConstantVertices]},
   If[validVertices === {},
    Graph[{},{}],
-   BackwardDiscardConstants[graph, VertexOutComponentGraph[graph, validVertices], validVertices, {}]
+   BackwardDiscardConstants[graph,VertexOutComponentGraph[graph,validVertices],validVertices,{}]
   ]
  ]
 
 
 (* ::Subsubsection:: *)
-(*3.1.2.2. BackwardDiscardConstants*)
+(*0.0.0.0. BackwardDiscardConstants*)
 
 
 (* This function propagates the constant relations to the graph *)
@@ -2051,7 +2092,7 @@ BackwardDiscardConstants[graph_,OldCandidateToConstantSubgraph_,listOfInitialCon
 
 
 (* ::Subsection:: *)
-(*3.1.3. Highlight of constant through the graph*)
+(*0.0.0. Highlight of constant through the graph*)
 
 
 (* This function shows the graph with the constant edges and nodes derived from initialConstantVertices *) 
@@ -2078,13 +2119,13 @@ HighlightConstantRelations[graph_,initialConstantVertices_]:=Module[{
 
 
 (* ::Subsection:: *)
-(*3.1.4. Subgraphs*)
+(*0.0.0. Subgraphs*)
 
 
 SubGraphRelations::missing= "One of the tensors in `1` is not included in the Variational Graph `2`.";
 
 ListIn={"Up","up","In","in","Inward","inward","Inwards","inwards"};
-ListOut={"Down","down","Out","out","Outward","outward","Outwards","Outwards"};
+ListOut={"Down","down","Out","out","Outward","outward","Outwards","outwards"};
 ListBoth={"Both","both","xAct`xCPS`Private`Both"};
 
 (* Creates the subgraph of influence of a vertex *)
@@ -2103,7 +2144,7 @@ SubGraphRelations[graph_,vertices_List,direction_]:=Module[
 
 
 (* ::Subsection:: *)
-(*3.1.5. AddRelationToGraph*)
+(*0.0.0. AddRelationToGraph*)
 
 
 (* Add dependency to graph *)
@@ -2111,7 +2152,7 @@ AddRelationToGraph[master_->dependent_,graph_]:=Graph[VertexList[graph],EdgeList
 
 
 (* ::Subsection:: *)
-(*3.1.6. FindCyclicVariationalRelations*)
+(*0.0.0. FindCyclicVariationalRelations*)
 
 
 Options[FindCyclicVariationalRelations]:={ShowGraph->True};
@@ -2135,24 +2176,28 @@ Protect[FindCyclicVariationalRelations];
 
 
 (* ::Section:: *)
-(*3.2. Variational relations (xAct related)*)
+(*0.0. Variational relations (xAct related)*)
 
 
 (* ::Subsection:: *)
-(*3.2.1. Handle VariationalRelations (vertices)*)
+(*0.0.0. Handle VariationalRelations (vertices)*)
 
 
 (* ::Subsubsection:: *)
-(*3.2.1.1. AddVariationalRelation*)
+(*0.0.0.0. AddVariationalRelation*)
 
 
 (*Adds variational dependencies to $VariationalGraph*)
 AddVariationalRelation::zerotensor= "`1` cannot depend variationally on the Zero tensor.";
+AddVariationalRelation::mustbezero="`1` must have VertDeg[`1`]=0.";
+AddVariationalRelation::mustbeone="`1` must have VertDeg[`1`]=1";
+AddVariationalRelation::notbool="Option `1` expected True or False, but received `2`.";
 
 AddVariationalRelation[masterTensor_?xTensorQ->dependentTensorList_List]:=AddVariationalRelation[masterTensor->#]&/@dependentTensorList
 AddVariationalRelation[masterTensorList_List->dependentTensor_?xTensorQ]:=AddVariationalRelation[#->dependentTensor]&/@masterTensorList
 AddVariationalRelation[_->Zero]:=Null
 AddVariationalRelation[Zero->dependentTensor_]:=Throw@Message[AddVariationalRelation::zerotensor,dependentTensor]
+AddVariationalRelation[mastertensor_?VertExactHeadQ->dependentTensor_?VertExactHeadQ]:=AddVariationalRelation[MasterOfCPSTensor@mastertensor->MasterOfCPSTensor@dependentTensor]
 
 (* Adds a variational relation *)
 AddVariationalRelation[mastertensor_?xTensorQ->dependentTensor_?xTensorQ]:=
@@ -2177,7 +2222,7 @@ AddVariationalRelation[mastertensor_?xTensorQ -> dependentTensor_?xTensorQ -> re
 
 
 (* ::Subsubsection:: *)
-(*3.2.1.2. RemoveVariationalRelation*)
+(*0.0.0.0. RemoveVariationalRelation*)
 
 
 (* Removes a variational relation *)
@@ -2190,17 +2235,13 @@ RemoveVariationalRelation[mastertensor_?xTensorQ->dependentTensor_?xTensorQ]:=
 		)
 	];
 	If[(Dagger[mastertensor]=!=mastertensor||Dagger[dependentTensor]=!=dependentTensor)&&$RemoveVariationalRelation,
-		(
-		$RemoveVariationalRelation=False;
-		RemoveVariationalRelation[Dagger[mastertensor]->Dagger[dependentTensor]];
-		$RemoveVariationalRelation=True;
-		)
+		Block[{$RemoveVariationalRelation=False},RemoveVariationalRelation[Dagger[mastertensor]->Dagger[dependentTensor]]];
 	];
 	)
 
 
 (* ::Subsubsection:: *)
-(*3.2.1.3. VertexDeleteAndUpdate*)
+(*0.0.0.0. VertexDeleteAndUpdate*)
 
 
 VertexDeleteAndUpdate[tensor_]:=(If[VertexQ[$VariationalGraph,tensor],$VariationalGraph=VertexDelete[$VariationalGraph,tensor]];
@@ -2208,7 +2249,7 @@ VertexDeleteAndUpdate[tensor_]:=(If[VertexQ[$VariationalGraph,tensor],$Variation
 
 
 (* ::Subsubsection:: *)
-(*3.2.1.4. VertexAddAndUpdate*)
+(*0.0.0.0. VertexAddAndUpdate*)
 
 
 VertexAddAndUpdate[tensor_]:=($VariationalGraph=VertexAdd[$VariationalGraph,tensor];
@@ -2216,11 +2257,11 @@ VertexAddAndUpdate[tensor_]:=($VariationalGraph=VertexAdd[$VariationalGraph,tens
 
 
 (* ::Subsection:: *)
-(*3.2.2. Extract variational relations*)
+(*0.0.0. Extract variational relations*)
 
 
 (* ::Subsubsection:: *)
-(*3.2.2.1. VariationalRelationsOf*)
+(*0.0.0.0. VariationalRelationsOf*)
 
 
 (* Shows all variational relations *) 
@@ -2243,7 +2284,7 @@ VariationalRelationsOf[tensors_, opts : OptionsPattern[Options[VariationalRelati
 
 
 (* ::Subsubsection:: *)
-(*3.2.2.2. ListVariationalRelationsOf*)
+(*0.0.0.0. ListVariationalRelationsOf*)
 
 
 Options[ListVariationalRelationsOf]={Directed->Both,HideTrivialRelations->False};
@@ -2251,7 +2292,7 @@ ListVariationalRelationsOf[tensor_?xTensorQ,opt : OptionsPattern[Options[ListVar
 
 
 (* ::Subsubsection:: *)
-(*3.2.2.3. ListOfVariationalConstantsOf*)
+(*0.0.0.0. ListOfVariationalConstantsOf*)
 
 
 ListOfVariationalConstantsOf[tensor_]:=VertexOutComponent[GenerateConstantGraph[$VariationalGraph,Flatten[{tensor}]],tensor]
@@ -2260,7 +2301,7 @@ Protect[VariationalRelationsOf,ListVariationalRelationsOf,ListOfVariationalConst
 
 
 (* ::Subsection:: *)
-(*3.2.3. VariationallyConstantQ*)
+(*0.0.0. VariationallyConstantQ*)
 
 
 (* VariationallyConstantQ[tensor] checks if dltensor is zero *)
@@ -2289,7 +2330,7 @@ Protect[VariationallyConstantQ];
 
 
 (* ::Subsection:: *)
-(*3.2.4. VertDiffOfTensorToHoldQ*)
+(*0.0.0. VertDiffOfTensorToHoldQ*)
 
 
 (* VertDiffOfTensorToHoldQ takes a ListTensorsToHold and checks if dltensor \[Element] ListConstantFields or dltensor \[Element] VertDiff[ListNonConstantFields] *)
@@ -2299,11 +2340,11 @@ VertDiffOfTensorToHoldQ[ListTensorsToHold_][dltensor_[inds___]]:=MemberQ[Flatten
 
 
 (* ::Section:: *)
-(*3.3. Imploded tensors*)
+(*0.0. Imploded tensors*)
 
 
 (* ::Subsection:: *)
-(*3.3.1. VariationalRelationsOfImploded*)
+(*0.0.0. VariationalRelationsOfImploded*)
 
 
 VariationalRelationsOfImploded[tensor_Symbol]:=DeleteDuplicates[VariationalRelationsOfImploded[tensor,TensorID[tensor]]]
@@ -2331,21 +2372,23 @@ VariationalRelationsOfImploded[tensor_?xTensorQ,_]:={tensor}
 
 
 (* ::Chapter:: *)
-(*4. Definition of vertical forms and how to expand them*)
+(*0. Definition of vertical forms and how to expand them*)
 
 
 (* ::Section:: *)
-(*4.1. Vertical forms*)
+(*0.0. Vertical forms*)
 
 
 (* ::Subsection:: *)
-(*4.1.1. Modification DefTensor*)
+(*0.0.0. Modification DefTensor*)
 
 
 (* DefTensor defines, apart from the tensor, its vertical exterior derivative and its variational vector *)
 
 Unprotect[DefTensor];
-Options[DefTensor]=Options[DefTensor]~Join~{DefineExactFormAfterDefTensor->True,DefineVariationalVectorAfterDefTensor->True,VariationallyConstantQ->False,VertDeg->0};
+
+Options[DefTensor]=DeleteCases[Options[DefTensor],(Rule|RuleDelayed)[DefineExactFormAfterDefTensor|DefineVariationalVectorAfterDefTensor|VariationallyConstantQ|VertDeg,_]]~Join~{DefineExactFormAfterDefTensor->True,DefineVariationalVectorAfterDefTensor->True,VariationallyConstantQ->False,VertDeg->0};
+
 Options[DefAdditionalTensors]=Options[DefTensor]~Join~{DefInverseMetric->False,PrintInverse->False};
 Protect[DefTensor];
 
@@ -2432,11 +2475,10 @@ DefAdditionalTensors[tensor_[indices___],dependencies_,sym_,options:OptionsPatte
 		(
 		AChristoffelAUX[TensorID[tensor][[2]],TensorID[tensor][[3]]]=tensor; (* For TensorWithIndices *)
 		AChristoffelAUX[TensorID[tensor][[3]],TensorID[tensor][[2]]]=MultiplyHead[-1,tensor]; (* For TensorWithIndices *)
-		Unprotect[VertDiff];
 		Unprotect[VertDiff,AChristoffel];
 		AChristoffel/: VertDiff[AChristoffel[TensorID[tensor][[2]],TensorID[tensor][[3]]]]=VertDiff@tensor;
 		AChristoffel/: VertDiff[AChristoffel[TensorID[tensor][[3]],TensorID[tensor][[2]]]]=MultiplyHead[-1,VertDiff@tensor];
-		Protect[VertDiff,Christoffel];
+		Protect[VertDiff,AChristoffel];
 		AddVariationalRelation[HeadOfTensorExtended@TensorWithIndices@AChristoffel[TensorID[tensor][[2]]]->tensor];
 		AddVariationalRelation[HeadOfTensorExtended@TensorWithIndices@AChristoffel[TensorID[tensor][[3]]]->tensor];
 		GenerateExpandVertDiffRule[{VertDiff[tensor[indices]],VertDiff[AChristoffel[TensorID[tensor][[2]]][indices]]-VertDiff[AChristoffel[TensorID[tensor][[3]]][indices]]}];
@@ -2450,7 +2492,7 @@ MasterOfCPSTensor[tensor_?HasDaggerCharacterQ]/;!PartialPartialQ[tensor]:=Dagger
 
 
 (* ::Subsection:: *)
-(*4.1.2. Modification UndefTensor*)
+(*0.0.0. Modification UndefTensor*)
 
 
 xTension["xAct`xTensor`", UndefTensor, "Beginning"] :=Module[{dagger=Dagger@#/.{MultiplyHead[_,name_]:>name}},
@@ -2471,7 +2513,7 @@ RemovePartialPartialUpvalues[PPtensor_?PartialPartialQ]:=Module[
 
 
 (* ::Subsection:: *)
-(*4.1.3. DefExactVerticalForm*)
+(*0.0.0. DefExactVerticalForm*)
 
 
 PartialPartialsOfTensor[_]:={} (*This is necessary for some tensor that are defined as vanishing*) 
@@ -2494,14 +2536,7 @@ DefExactVerticalForm[tensor_Symbol?xTensorQ[inds___],dependencies_,sym_,options:
 	
 	(*Define the exact tensor with the given indices,symmetries, options, and arguments. Its VertDeg is one more than the tensor.*)
 	If[!StringEndsQ[ToString@tensor,"\[Dagger]"],DefTensor[diffForm[[1]][inds],dependencies,sym,PrintAs->diffForm[[2]],opts,DefineExactFormAfterDefTensor->False,DefineVariationalVectorAfterDefTensor->False]];
-	
-	
-	(* Establish relationships between the exact tensor and the original tensor *)
-	xAct`xTensor`Private`SymbolRelations[dltensor,tensor,{tensor}];
-	$printAddVariationalRelation=False;
-	AddVariationalRelation[tensor->dltensor];
-	$printAddVariationalRelation=True;
-	
+		
 	(*Define the vertical derivative of the tensor to be the exact tensor*)
 	If[OptionValue[PrintInverse],
 		(
@@ -2521,6 +2556,12 @@ DefExactVerticalForm[tensor_Symbol?xTensorQ[inds___],dependencies_,sym_,options:
 	
 	tensor /: VertDiff[tensor @@ pinds]:= dltensor[inds];
 	
+	(* Establish relationships between the exact tensor and the original tensor *)
+	xAct`xTensor`Private`SymbolRelations[dltensor,tensor,{tensor}];
+	$printAddVariationalRelation=False;
+	AddVariationalRelation[tensor->dltensor];
+	$printAddVariationalRelation=True;
+	
 	(*Define rules for ExpandVertDiffRules.This is the base case,that it leaves it as it is*)
 	ExpandVertDiffRules[dltensor@@(MakePattern/@{inds}),opts:OptionsPattern[Options[ExpandVertDiff]]]:=FilterVertExpand[dltensor[inds],opts][];
 		
@@ -2529,12 +2570,12 @@ DefExactVerticalForm[tensor_Symbol?xTensorQ[inds___],dependencies_,sym_,options:
 
 
 (* ::Subsection:: *)
-(*4.1.4. GenerateExpandVertDiffRule and RemoveExpandVertDiffRule - Customizable rules for the user*)
+(*0.0.0. GenerateExpandVertDiffRule and RemoveExpandVertDiffRule - Customizable rules for the user*)
 
 
 Off[RuleDelayed::rhs]
 Options[GenerateExpandVertDiffRule]:={CheckGenerateExpandVertDiffRule->True};
-GenerateExpandVertDiffRule::missmatch="VertDeg missmatch: the VertDeg of `1` is `2`\.08, which does not match the VertDeg of the expansion.";
+GenerateExpandVertDiffRule::mismatch="VertDeg mismatch: the VertDeg of `1` is `2`, which does not match the VertDeg of the expansion.";
 GenerateExpandVertDiffRule::wrongindices="The indices of `1` are not the natural ones.";
 
 (* Function for the user to generate their own expansion rules *)
@@ -2542,7 +2583,7 @@ GenerateExpandVertDiffRule[{dltensor_?VertExactHeadQ[inds___],expansion_},option
 
 GenerateExpandVertDiffRuleAUX[dltensor_[inds___],expansion_,option:OptionsPattern[Options[GenerateExpandVertDiffRule]]]:=Module[{rule,oldexpansion,redefinitionQ,removalQ,newdefinitionQ},
   
-   If[OptionValue[CheckGenerateExpandVertDiffRule]&&VertDeg[dltensor]=!=VertDeg[expansion],Throw@Message[GenerateExpandVertDiffRule::missmatch,dltensor,VertDeg[dltensor]]];
+   If[OptionValue[CheckGenerateExpandVertDiffRule]&&VertDeg[dltensor]=!=VertDeg[expansion],Throw@Message[GenerateExpandVertDiffRule::mismatch,dltensor,VertDeg[dltensor]]];
    If[OptionValue[CheckGenerateExpandVertDiffRule]&&SlotsOfTensor[dltensor]=!=xAct`xTensor`Private`SignedVBundleOfIndex/@{inds},Throw@Message[GenerateExpandVertDiffRule::wrongindices,dltensor]];
 
    rule=MakeRule[{dltensor[inds],expansion}];
@@ -2582,11 +2623,7 @@ GenerateExpandVertDiffRuleAUX[dltensor_[inds___],expansion_,option:OptionsPatter
    ExpandVertDiffRules[dltensor@@(MakePattern /@ {inds}),options:OptionsPattern[Options[ExpandVertDiff]]]:=FilterVertExpand[dltensor[inds],options][dltensor[inds]/.rule];
    
    If[Dagger@dltensor=!=dltensor&&$GenerateExpandVertDiffRuleDagger, (* To generate the Dagger version of the rule. Notice that no check is performed (e.g. if dltensor is real and the expansion is not or the opposite) *)
-      (
-      $GenerateExpandVertDiffRuleDagger=False;
-      GenerateExpandVertDiffRule[{Dagger[dltensor[inds]],Dagger[expansion]},option];
-      $GenerateExpandVertDiffRuleDagger=True;
-      )
+      Block[{$GenerateExpandVertDiffRuleDagger=False},GenerateExpandVertDiffRule[{Dagger[dltensor[inds]],Dagger[expansion]},option]];
    ];
 ]
 
@@ -2600,23 +2637,25 @@ On[RuleDelayed::rhs]
 
 
 (* ::Section:: *)
-(*4.2. Rules on how to expand the VertDiff of differential operators*)
+(*0.0. Rules on how to expand the VertDiff of differential operators*)
 
 
 (* ::Subsection:: *)
-(*4.2.1. ExpandVertDiff*)
+(*0.0.0. ExpandVertDiff*)
 
 
-Options[ExpandVertDiff] := {SeparateMetric->True,Explode->True,ExpandVertDiffCovD->True,ExpandVertDiffLieD->True,ExpandVertDiffBracket->True,ExpandVertDiffTotalDerivative->True,ExpandVertDiffScalarFunction->True,ConstantTensors->{},NonConstantTensors->{},HoldExpandVertDiff->None}; 
+Options[ExpandVertDiff] := {SeparateMetric->True,SeparateDir->True,Explode->True,ExpandVertDiffCovD->True,ExpandVertDiffLieD->True,ExpandVertDiffBracket->True,ExpandVertDiffTotalDerivative->True,ExpandVertDiffScalarFunction->True,ConstantTensors->{},NonConstantTensors->{},HoldExpandVertDiff->None}; 
 Options[ExpandVertDiffRules]:=Options[ExpandVertDiff] 
  
-(* ExpandVertDiff applies ExpandVertDiffRules to all the terms with the head VertDiff or all the terms that are exact (they always have a rule for ExpandVertDiffRules). *)
+ExpandVertDiff[options:OptionsPattern[Options[ExpandVertDiff]]][expr1_==expr2_]:=ExpandVertDiff[options][expr1]==ExpandVertDiff[options][expr2]
 
+(* ExpandVertDiff applies ExpandVertDiffRules to all the terms with the head VertDiff or all the terms that are exact (they always have a rule for ExpandVertDiffRules). *)
 ExpandVertDiff[options:OptionsPattern[Options[ExpandVertDiff]]][expr_] :=Module[{tmp},
   tmp=If[OptionValue[SeparateMetric],
-    If[(expr//SeparateMetric[]//SeparateMetric[])=!=expr,ExpandVertDiff[options][expr//SeparateMetric[]//SeparateMetric[]],expr//SeparateMetric[]],
-    expr];
-    
+      With[{sep=expr//SeparateMetric[]},
+      (* The fourth argument of If is returned when the comparison is undecided. *)
+      If[sep===expr||((sep-expr==0)//Simplification),expr,ExpandVertDiff[options][sep//SeparateMetric[]],sep]],expr];
+         
   tmp=If[OptionValue[Explode],
     If[(tmp//Explode)=!=tmp,ExpandVertDiff[options][tmp//Explode],tmp],
     tmp];
@@ -2631,7 +2670,7 @@ Protect[ExpandVertDiff];
 
 
 (* ::Subsection:: *)
-(*4.2.2. ExpandVertDiffRules*)
+(*0.0.0. ExpandVertDiffRules*)
 
 
  (* ExpandVertDiffRules does the heavy lift and is based on ExpandPerturbation of xPert *)
@@ -2640,10 +2679,10 @@ Protect[ExpandVertDiff];
  ExpandVertDiffRules[VertDiff[expr_Scalar],options___]:=Scalar[ExpandVertDiff[options][VertDiff[expr//NoScalar]]] 
  
  ExpandVertDiffRules[VertDiff[expr_], options:OptionsPattern[Options[ExpandVertDiff]]] := 
-  Module[{sepmetric, expcov,expLie,expBracket,expScalar,exptotder,tmp,totderterms},
-  {sepmetric,expcov,expLie,expBracket,expScalar,exptotder} = {SeparateMetric,ExpandVertDiffCovD,ExpandVertDiffLieD,ExpandVertDiffBracket,ExpandVertDiffScalarFunction,ExpandVertDiffTotalDerivative} /. CheckOptions[options] /. Options[ExpandVertDiff];
+  Module[{sepmetric,sepdir, expcov,expLie,expBracket,expScalar,exptotder,tmp,totderterms},
+  {sepmetric,sepdir,expcov,expLie,expBracket,expScalar,exptotder} = {SeparateMetric,SeparateDir,ExpandVertDiffCovD,ExpandVertDiffLieD,ExpandVertDiffBracket,ExpandVertDiffScalarFunction,ExpandVertDiffTotalDerivative} /. CheckOptions[options] /. Options[ExpandVertDiff];
    
-   tmp = VertDiff[If[sepmetric, SeparateMetric[][expr], expr]];
+   tmp = VertDiff[If[sepdir, SeparateDir[expr], expr]];
    
  (* Expanding covd is optional *)
    If[expcov, tmp = tmp /. expr1 : HoldPattern[VertDiff[_Symbol?CovDQ[_][_]]] :> ExpandVertDiffCovDFunction[expr1]];
@@ -2676,8 +2715,18 @@ Protect[ExpandVertDiff];
    ];
 
 
+ExpandVertDiffRules[tensor_?xTensorQ[inds___],options___]/;IndicesOf[DIndex][tensor[inds]]=!=IndexList[]:=
+	Module[
+		{
+		dirs=DeleteDuplicates[Cases[IndicesOf[DIndex][tensor[inds]],Dir[v_[ind_]]:>v]],
+		result=ExpandVertDiff[options][SeparateDir[tensor[inds]]]
+		},
+		Fold[ContractDir[#1,#2]&,result,dirs]
+	]
+
+
 (* ::Subsection:: *)
-(*4.2.3. ExpandVertDiffCovDFunction*)
+(*0.0.0. ExpandVertDiffCovDFunction*)
 
 
 (* Auxiliary function extractIndices *)
@@ -2715,21 +2764,21 @@ ExpandVertDiffCovDFunction[VertDiff[cd_Symbol?CovDQ[-a_][expr_]]] :=Module[
 
 
 (* ::Subsection:: *)
-(*4.2.4. ExpandVertDiffParamDFunction*)
+(*0.0.0. ExpandVertDiffParamDFunction*)
 
 
 ExpandVertDiffParamDFunction[HoldPattern[VertDiff[ParamD[parameter__][expr_]]]] :=ParamD[parameter][VertDiff[expr]]
 
 
 (* ::Subsection:: *)
-(*4.2.5. ExpandVertDiffOverDotFunction*)
+(*0.0.0. ExpandVertDiffOverDotFunction*)
 
 
 ExpandVertDiffOverDotFunction[HoldPattern[VertDiff[OverDot[expr_]]]] :=OverDot[VertDiff[expr]]
 
 
 (* ::Subsection:: *)
-(*4.2.6. ExpandVertDiffLieDFunction*)
+(*0.0.0. ExpandVertDiffLieDFunction*)
 
 
 (* \[DifferentialD](Subscript[L, V](exp))=Subscript[L, \[DifferentialD]V](expr)+L(\[DifferentialD]expr) *)
@@ -2737,21 +2786,21 @@ ExpandVertDiffLieDFunction[VertDiff[LieD[v_][expr_]]] :=LieD[VertDiff@v][expr]+(
 
 
 (* ::Subsection:: *)
-(*4.2.7. ExpandVertDiffBracketFunction*)
+(*0.0.0. ExpandVertDiffBracketFunction*)
 
 
 ExpandVertDiffBracketFunction[VertDiff[Bracket[v1_, v2_][a_Symbol]]] := Bracket[VertDiff@v1, v2][a]+(-1)^VertDeg[v1] Bracket[v1,VertDiff@v2][a]
 
 
 (* ::Subsection:: *)
-(*4.2.8. ExpandVertDiffTotalDerivativeFunction*)
+(*0.0.0. ExpandVertDiffTotalDerivativeFunction*)
 
 
 ExpandVertDiffTotalDerivativeFunction[HoldPattern[VertDiff[expr_?TotalDerivativeDivergenceQ]]] :=Module[{info=TotalDerivativeDivergenceInfo[expr],freeindex},freeindex=-1*List@@FindFreeIndices[Evaluate[info[[4]]]];info[[3]][info[[2]]@@freeindex(VertDiff[ info[[4]]])]]
 
 
 (* ::Subsection:: *)
-(*4.2.9. ExpandVertDiffScalarFunction*)
+(*0.0.0. ExpandVertDiffScalarFunction*)
 
 
 ExpandVertDiffScalarFunctionFunction[HoldPattern[VertDiff[f_?ScalarFunctionDefinedQ[fields__]]]]:=Module[
@@ -2802,11 +2851,11 @@ ExpandVertDiffScalarFunctionFunction[HoldPattern[VertDiff[tensor_?PartialPartial
 
 
 (* ::Section:: *)
-(*4.3. Rules on how to expand the VertInt of differential operators*)
+(*0.0. Rules on how to expand the VertInt of differential operators*)
 
 
 (* ::Subsection:: *)
-(*4.3.1. ExpandVertInt*)
+(*0.0.0. ExpandVertInt*)
 
 
 (* Similar to ExpandVertDiff but it expands VertInt. Some formulas are similar, but then we have the specific values defined by vvf *)
@@ -2839,7 +2888,7 @@ Protect[ExpandVertInt];
 
 
 (* ::Subsection:: *)
-(*4.3.2. ExpandVertIntRules*)
+(*0.0.0. ExpandVertIntRules*)
 
 
  (* ExpandVertDiffRules does the heavy lift. Similar to ExpandVertDiffRules *)
@@ -2875,35 +2924,35 @@ Protect[ExpandVertInt];
 
 
 (* ::Subsection:: *)
-(*4.3.3. ExpandVertIntCovDFunction*)
+(*0.0.0. ExpandVertIntCovDFunction*)
 
 
 ExpandVertIntCovDFunction[HoldPattern[VertInt[vv_][cd_Symbol?CovDQ[-a_][expr_]]]] :=cd[-a][VertInt[vv][expr]]
 
 
 (* ::Subsection:: *)
-(*4.3.4. ExpandVertIntParamDFunction*)
+(*0.0.0. ExpandVertIntParamDFunction*)
 
 
 ExpandVertIntParamDFunction[HoldPattern[VertInt[vv_][ParamD[parameter__][expr_]]]] :=ParamD[parameter][VertInt[vv][expr]]
 
 
 (* ::Subsection:: *)
-(*4.3.5. ExpandVertIntOverDotFunction*)
+(*0.0.0. ExpandVertIntOverDotFunction*)
 
 
 ExpandVertIntOverDotFunction[HoldPattern[VertInt[vv_][OverDot[expr_]]]] :=OverDot[VertInt[vv][expr]]
 
 
 (* ::Subsection:: *)
-(*4.3.6. ExpandVertIntTotalDerivativeFunction*)
+(*0.0.0. ExpandVertIntTotalDerivativeFunction*)
 
 
 ExpandVertIntTotalDerivativeFunction[HoldPattern[VertInt[vv_][totder_Symbol?TotalDerivativeQ[expr_]]]] :=totder[VertInt[vv][expr]]
 
 
 (* ::Subsection:: *)
-(*4.3.7. ExpandVertIntLieDFunction*)
+(*0.0.0. ExpandVertIntLieDFunction*)
 
 
 (* \[DifferentialD](Subscript[L, V](exp))=Subscript[L, \[DifferentialD]V](expr)+L(\[DifferentialD]expr) *)
@@ -2911,29 +2960,29 @@ ExpandVertIntLieDFunction[HoldPattern[VertInt[vv_][LieD[v_][expr_]]]] :=LieD[Ver
 
 
 (* ::Subsection:: *)
-(*4.3.8. ExpandVertIntBracketFunction*)
+(*0.0.0. ExpandVertIntBracketFunction*)
 
 
 ExpandVertIntBracketFunction[HoldPattern[VertInt[vv_][Bracket[v1_, v2_][a_Symbol]]]] := Bracket[VertInt[vv][v1], v2][a]+(-1)^(VertDeg[VertInt[vv]]VertDeg[v1]) Bracket[v1,VertInt[vv][v2]][a]
 
 
 (* ::Chapter:: *)
-(*5. Definition of variational vectors and variational vector fields (VVF)*)
+(*0. Definition of variational vectors and variational vector fields (VVF)*)
 
 
 (* ::Section:: *)
-(*5.1. Variational vector*)
+(*0.0. Variational vector*)
 
 
 (* ::Subsection:: *)
-(*5.1.1. VariationalVector Head*)
+(*0.0.0. VariationalVector Head*)
 
 
 DefInertHead[VariationalVector,LinearQ->True,ContractThrough->{delta},PrintAs->"(\!\(\*FractionBox[\(\[Delta]\), \(\[Delta](\[CenterDot])\)]\))",DefInfo->Null]
 
 
 (* ::Subsection:: *)
-(*5.1.2. VariationalVectorQ*)
+(*0.0.0. VariationalVectorQ*)
 
 
 (* If a tensor has been defined as a variational vector and has the right indices *)
@@ -2944,7 +2993,7 @@ Protect[VariationalVectorQ];
 
 
 (* ::Subsection:: *)
-(*5.1.3. Definition of variational vector*)
+(*0.0.0. Definition of variational vector*)
 
 
 (* DefVariationalVector[tensor] defines a tensor with the opposite indices of the tensor. The metric is handled separtely as the VariationalVector of the inverse needs to be defined *) 
@@ -2999,7 +3048,7 @@ DefVariationalVector[tensor_Symbol?xTensorQ[inds___],dependencies_,sym_,options:
 
 
 (* ::Subsection:: *)
-(*5.1.4. PartialPartialQ*)
+(*0.0.0. PartialPartialQ*)
 
 
 (* If a tensor has been defined as a variational vector and has the right indices *)
@@ -3010,7 +3059,7 @@ Protect[PartialPartialQ];
 
 
 (* ::Subsection:: *)
-(*5.1.5. Definition of PartialPartial*)
+(*0.0.0. Definition of PartialPartial*)
 
 
 (* DefPartialPartial[tensor] defines a tensor with the opposite indices of the tensor. The metric is handled separtely as the PartialPartial of the inverse needs to be defined *) 
@@ -3071,9 +3120,8 @@ DefPartialPartial[function_?ScalarFunctionQ,fields__]:=Module[{partialinvMetric,
 	];
 		
 	With[{tensorsdependencies=TensorsOfPartialPartial[PartialPartial[function][fields]]},
-
 		If[numberofcomplex===numberofhermitian+numberofantihermitian&&EvenQ[numberofantihermitian],
-			HermitianQ[]]
+			HermitianQ[]] (* TODO *)
 	];
 	
     MakexTensions[DefPartialPartial,"End",function,fields]; 
@@ -3178,11 +3226,11 @@ PartialPartial[function_][fields_List]/;!OrderedQ[fields]:=Module[{result=Graded
 
 
 (* ::Section:: *)
-(*5.2. Variational vector fields (VVF)*)
+(*0.0. Variational vector fields (VVF)*)
 
 
 (* ::Subsection:: *)
-(*5.2.1. VVFQ*)
+(*0.0.0. VVFQ*)
 
 
 VVFQ[expr_]:=VVFQaux[expr//ExpandAll]
@@ -3198,7 +3246,7 @@ Protect[VVFQ];
 
 
 (* ::Subsection:: *)
-(*5.2.2. InfoFromVVF*)
+(*0.0.0. InfoFromVVF*)
 
 
 (* Turns a VariationalVectorField into three lists:
@@ -3228,7 +3276,7 @@ InfoFromVVF[vvf_?VVFQ]:= Module[
 ]
 
 
-CoefficientsOfVVF::unknown=" `1`is not a variational vector field.";
+CoefficientsOfVVF::unknown="`1` is not a variational vector field.";
 ComponentsOfVVF::unknown="`1` is not a variational vector field.";
 
 (* CoefficientsOfVVF extracts the first list of InfoFromVVF. ComponentsOfVVF extracts the last list of InfoFromVVF. *)
@@ -3242,7 +3290,7 @@ Protect[CoefficientsOfVVF,ComponentsOfVVF];
 
 
 (* ::Subsection:: *)
-(*5.2.3. VVFFromList*)
+(*0.0.0. VVFFromList*)
 
 
 VVFFromList::notvvf="The list does not generate a variational vector field";
@@ -3255,7 +3303,7 @@ Protect[VVFFromList];
 
 
 (* ::Subsection:: *)
-(*5.2.4. Definition of a concrete VVF (the one given by the Lie derivative of a fixed vector field)*)
+(*0.0.0. Definition of a concrete VVF (the one given by the Lie derivative of a fixed vector field)*)
 
 
 (* VVFFromLieD[vector][list] defines the VVF Subscript[L, vector[ind]]Subscript[Tensor, 1][Subscript[inds, 1]]}~WWedge~Subscript[VariationalVectorTensor, 1][-Subscript[inds, 1]]+...+Subscript[L, vector[ind]]Subscript[Tensor, k][Subscript[inds, k]]}~WWedge~Subscript[VariationalVectorTensor, k][-Subscript[inds, k]] *)
@@ -3275,7 +3323,7 @@ Protect[VVFFromLieD];
 
 
 (* ::Section:: *)
-(*5.3. Generalized variational vector fields (GVVF)*)
+(*0.0. Generalized variational vector fields (GVVF)*)
 
 
 PossibleRuleQ[{tensor1_?xTensorQ[inds___],expr_}]:=List@@xAct`xTensor`Private`TakeEIndices[FindFreeIndices[tensor1[inds]]]===List@@xAct`xTensor`Private`TakeEIndices[FindFreeIndices[expr]]
@@ -3286,7 +3334,7 @@ PossibleRuleQ[{tensor1_?xTensorQ[inds___],expr_}]:=List@@xAct`xTensor`Private`Ta
 Options[DefGeneralizedVVF]={VanishOverOtherForms->True,ProtectNewSymbol:>$ProtectNewSymbols,DefInfo->{"the generalized vector field",""},Validate->True};
 DefGeneralizedVVF::badinput = "Each element must be a two-element pair: `1`.";
 DefGeneralizedVVF::ZeroVertDeg = "No VertInt rule can be defined on forms with ZeroVertDeg: `1`.";
-DefGeneralizedVVF::IndicesMissmatch = "Indices missmatch: `1`.";
+DefGeneralizedVVF::IndicesMismatch = "Indices mismatch: `1`.";
 DefGeneralizedVVF::RepeatedElements = "Repeated elements: `1`.";
 
 DefGeneralizedVVF[name_Symbol,options:OptionsPattern[Options[DefGeneralizedVVF]]][pairs_List?MatrixQ]:=DefGeneralizedVVF[name,options]@@pairs
@@ -3309,13 +3357,17 @@ DefGeneralizedVVF[name_Symbol,options:OptionsPattern[Options[DefGeneralizedVVF]]
 	If[failed3=!={},Throw[Message[DefGeneralizedVVF::RepeatedElements,failed3]];];
 	
 	failed1=Select[list,Not[PossibleRuleQ[#]]&]; 
-	If[failed1=!={},Throw[Message[DefGeneralizedVVF::IndicesMissmatch,failed1[[1]]]];];
+	If[failed1=!={},Throw[Message[DefGeneralizedVVF::IndicesMismatch,failed1[[1]]]];];
 	
 	GeneralizedVVFQ[name]^=True;
 	ComponentsOfGeneralizedVVF[name]^=Head/@First/@list;
 	RulesOfGeneralizedVVFQ[name]^=MakeRule/@list;
 	VanishOverOtherForms[name]^=OptionValue[VanishOverOtherForms];
 	DefInfo[name]^=info;
+	name/:Equal[name,gvvf2_?GeneralizedVVFQ]:=GVVFEqualQ[name,gvvf2];
+	name/:Equal[gvvf1_?GeneralizedVVFQ,name]:=GVVFEqualQ[gvvf1,name];
+	name/:SameQ[name,gvvf2_?GeneralizedVVFQ]:=GVVFSameQ[name,gvvf2];
+	name/:SameQ[gvvf1_?GeneralizedVVFQ,name]:=GVVFSameQ[gvvf1,name];
 	AppendToUnevaluated[$GeneralizedVVF,name];
 	
 	xAct`xTensor`Private`MakeDefInfo[DefGeneralizedVVF,name,info];
@@ -3350,18 +3402,18 @@ UndefGeneralizedVVF[gvvf_]:=Catch@With[{servants=ServantsOf[gvvf]},
 ];
 
 
-Unprotect[Equal,SameQ];
-gvvf1_?GeneralizedVVFQ==gvvf2_?GeneralizedVVFQ:=(Sort@RulesOfGeneralizedVVFQ[gvvf1]==Sort@RulesOfGeneralizedVVFQ[gvvf2])&&(VanishOverOtherForms[gvvf1]==VanishOverOtherForms[gvvf2])
-gvvf1_?GeneralizedVVFQ===gvvf2_?GeneralizedVVFQ:=(Sort[RulesOfGeneralizedVVFQ[gvvf1]]===Sort[RulesOfGeneralizedVVFQ[gvvf2]])&&(VanishOverOtherForms[gvvf1]===VanishOverOtherForms[gvvf2])
-Protect[Equal,SameQ,DefGeneralizedVVF,UndefGeneralizedVVF];
+(* Equality of GVVFs is implemented with UpValues attached to each GVVF in DefGeneralizedVVF, instead of DownValues of System`Equal and System`SameQ (which slowed down every == and === of the session). *)
+GVVFEqualQ[gvvf1_,gvvf2_]:=(Sort@RulesOfGeneralizedVVFQ[gvvf1]==Sort@RulesOfGeneralizedVVFQ[gvvf2])&&(VanishOverOtherForms[gvvf1]==VanishOverOtherForms[gvvf2])
+GVVFSameQ[gvvf1_,gvvf2_]:=(Sort[RulesOfGeneralizedVVFQ[gvvf1]]===Sort[RulesOfGeneralizedVVFQ[gvvf2]])&&(VanishOverOtherForms[gvvf1]===VanishOverOtherForms[gvvf2])
+Protect[DefGeneralizedVVF,UndefGeneralizedVVF];
 
 
 (* ::Section:: *)
-(*5.4. ExpandVertIntReplace*)
+(*0.0. ExpandVertIntReplace*)
 
 
 (* ::Subsection:: *)
-(*5.4.1. ExpandVertIntReplace of VVF*)
+(*0.0.0. ExpandVertIntReplace of VVF*)
 
 
 CheckHoldExpandVertInt[options:OptionsPattern[Options[ExpandVertInt]]][dltensor_]:=With[{listtohold=Flatten[{OptionValue[HoldExpandVertInt]}]},MemberQ[Join[listtohold,VertDiff/@listtohold],dltensor]]
@@ -3401,7 +3453,7 @@ ExpandVertIntReplace[options___][HoldPattern[VertInt[vvf_?VVFQ][tensor_]]]:=0;
 
 
 (* ::Subsection:: *)
-(*5.4.2. ExpandVertIntReplace of GVVF*)
+(*0.0.0. ExpandVertIntReplace of GVVF*)
 
 
 ExpandVertIntReplace[options___][HoldPattern[VertInt[gvvf_?GeneralizedVVFQ][tensor_?xTensorQ[inds___]]]]/;FreeQ[gvvf,Plus]&&!MemberQ[ComponentsOfGeneralizedVVF[gvvf]~Join~(VertDiff/@ComponentsOfGeneralizedVVF[gvvf]),tensor]&&VanishOverOtherForms[gvvf]:=0
@@ -3421,7 +3473,7 @@ ExpandVertIntReplace[options___][HoldPattern[VertInt[gvvf_?GeneralizedVVFQ][tens
 
 
 (* ::Subsection:: *)
-(*5.4.3. ExpandVertIntReplace of abstract VVF*)
+(*0.0.0. ExpandVertIntReplace of abstract VVF*)
 
 
 (* Case base, it leaves the expression as is *)
@@ -3429,15 +3481,15 @@ ExpandVertIntReplace[options___][HoldPattern[VertInt[vvf_][tensor_]]]:=VertInt[v
 
 
 (* ::Chapter:: *)
-(*6. Modifications to other definitions*)
+(*0. Modifications to other definitions*)
 
 
 (* ::Section:: *)
-(*6.1. Auxiliary functions*)
+(*0.0. Auxiliary functions*)
 
 
 (* ::Subsection:: *)
-(*6.1.1. DefTotalDerivative for PD*)
+(*0.0.0. DefTotalDerivative for PD*)
 
 
 TotalDerivativeQ[_]:=False
@@ -3458,7 +3510,7 @@ DefTotalDerivative[PD,manifold_?ManifoldQ]:=With[{head=ToExpression["TotalDeriva
 	head[0]:=0;
 	head/: head[a_]+head[b_]:=head[a+b];
 	head/: Times[a_?ConstantQ,head[b_]]:=head[Times[a,b]];
-	
+    head/: Expand[head[b_]]:=head[Expand[b]];
 	Unprotect[WeightOf,ToCanonical,Simplification];
 	
 	TotalDerivativeQ[head]^=True;
@@ -3487,7 +3539,7 @@ DefTotalDerivative[PD,manifold_?ManifoldQ]:=With[{head=ToExpression["TotalDeriva
 
 
 (* ::Subsection:: *)
-(*6.1.2. DefTotalDerivative for generic CovD*)
+(*0.0.0. DefTotalDerivative for generic CovD*)
 
 
 DefTotalDerivative[der_?CovDQ]:=With[{head=ToExpression["TotalDerivativeOf"<>ToString[der]],metric=MetricOfCovD[der]},
@@ -3508,7 +3560,8 @@ DefTotalDerivative[der_?CovDQ]:=With[{head=ToExpression["TotalDerivativeOf"<>ToS
 	head[0]:=0;
 	head/: head[a_]+head[b_]:=head[a+b];
 	head/: Times[a_?ConstantQ,head[b_]]:=head[Times[a,b]];
-	
+	head/: Expand[head[b_]]:=head[Expand[b]];
+	        
 	Unprotect[WeightOf,ToCanonical,Simplification];
 	
 	TotalDerivativeQ[head]^=True;
@@ -3536,7 +3589,7 @@ DefTotalDerivative[der_?CovDQ]:=With[{head=ToExpression["TotalDerivativeOf"<>ToS
 
 
 (* ::Subsection:: *)
-(*6.1.3. DefNormalOfCovD for PD*)
+(*0.0.0. DefNormalOfCovD for PD*)
 
 
 Options[DefNormalOfCovD]={ProtectNewSymbol \[RightArrow] $ProtectNewSymbols};
@@ -3564,7 +3617,7 @@ DefNormalOfCovD[PD,ind_,manifold_?ManifoldQ]:=Module[
 
 
 (* ::Subsection:: *)
-(*6.1.4. DefNormalOfCovD for generic CovD*)
+(*0.0.0. DefNormalOfCovD for generic CovD*)
 
 
 DefNormalOfCovD[covd_,ind_,manifold_?ManifoldQ]:=Module[
@@ -3596,7 +3649,7 @@ DefNormalOfCovD[covd_,ind_,manifold_?ManifoldQ]:=Module[
 
 
 (* ::Subsection:: *)
-(*6.1.5. NormalOfCovD and TotalDerivative for PD*)
+(*0.0.0. NormalOfCovD and TotalDerivative for PD*)
 
 
 NormalOfCovD[PD]:=Which[
@@ -3608,14 +3661,18 @@ NormalOfCovD[PD,ind_?AIndexQ]:=NormalOfManifold[BaseOfVBundle@VBundleOfIndex@ind
 NormalOfCovD[PD,manifold_?ManifoldQ]:=NormalOfManifold[manifold]
 NormalOfCovD[der_,ind_]/;der=!=PD :=NormalOfCovD[der]
 
-TotalDerivativeOfCovD[PD]:=If[Length@$Manifolds>1,Catch@Throw@Message[TotalDerivativeOfCovD::error,"PD is defined over every manifold. Use TotalDerivativeOfCovD[PD, manifold] or TotalDerivativeOfCovD[PD, index] instead."],TotalDerivativeOfManifold[$Manifolds[[1]]]]
+TotalDerivativeOfCovD[PD]:=Which[
+	Length@$Manifolds==0,Catch@Throw@Message[TotalDerivativeOfCovD::error,"No manifolds defined."],
+	Length@$Manifolds>1,Catch@Throw@Message[TotalDerivativeOfCovD::error,"PD is defined over every manifold. Use TotalDerivativeOfCovD[PD, manifold] or TotalDerivativeOfCovD[PD, index] instead."],
+	True,TotalDerivativeOfManifold[$Manifolds[[1]]]]
+
 TotalDerivativeOfCovD[PD,ind_?AIndexQ]:=TotalDerivativeOfManifold[BaseOfVBundle@VBundleOfIndex@ind]
 TotalDerivativeOfCovD[PD,manifold_?ManifoldQ]:=TotalDerivativeOfManifold[manifold]
 TotalDerivativeOfCovD[der_,ind_]/;der=!=PD :=TotalDerivativeOfCovD[der]
 
 
 (* ::Subsection:: *)
-(*6.1.6. TotalDerivativeDivergenceQ and TotalDerivativeDivergenceInfo*)
+(*0.0.0. TotalDerivativeDivergenceQ and TotalDerivativeDivergenceInfo*)
 
 
 TotalDerivativeDivergenceQ[_]:=False
@@ -3630,11 +3687,11 @@ Protect[TotalDerivativeDivergenceQ];
 
 
 (* ::Section:: *)
-(*6.2. Modifications of DefScalarFunction*)
+(*0.0. Modifications of DefScalarFunction*)
 
 
 (* ::Subsection:: *)
-(*6.2.1. Auxiliary functions*)
+(*0.0.0. Auxiliary functions*)
 
 
 (* This function prints the dependence of a scalar function after definition *) 
@@ -3650,7 +3707,7 @@ ScalarFunctionButNotDefinedQ[x_]:=ScalarFunctionQ[x]&&!ScalarFunctionDefinedQ[x]
 
 
 (* ::Subsection:: *)
-(*6.2.2. DefScalarFunction*)
+(*0.0.0. DefScalarFunction*)
 
 
 Unprotect@DefScalarFunction;
@@ -3685,7 +3742,7 @@ Protect[{AIndexQ,BIndexQ}];
 
 
 (* ::Subsection:: *)
-(*6.2.3. ScalarModificationsCPSEnd*)
+(*0.0.0. ScalarModificationsCPSEnd*)
 
 
 Options[ScalarModificationsCPSEnd]:=Options[DefScalarFunction];
@@ -3706,7 +3763,7 @@ ScalarModificationsCPSEnd[sf_,options:OptionsPattern[DefScalarFunction]]:=(
 
 
 (* ::Section:: *)
-(*6.3. Modifications of UndefScalarFunction*)
+(*0.0. Modifications of UndefScalarFunction*)
 
 
 (* This functions removes one element from a pair (a,b) such that Dagger@a=b. Thus,  Intersection[list,removeDaggerPairs@list]={}. This avoids repeated undefinition *)
@@ -3723,11 +3780,11 @@ xTension["xAct`xTensor`",UndefScalarFunction, "Beginning"] :=  UndefTensor/@remo
 
 
 (* ::Section:: *)
-(*6.4. Modifications of DefManifold*)
+(*0.0. Modifications of DefManifold*)
 
 
 (* ::Subsection:: *)
-(*6.4.1. ManifoldModificationsCPS*)
+(*0.0.0. ManifoldModificationsCPS*)
 
 
 Options[ManifoldModificationsCPS]:=Options[DefManifold];
@@ -3752,17 +3809,17 @@ UndefManifoldModificationsCPS[manifold_]:=UndefTensor[NormalOfManifold[manifold]
 
 
 (* ::Section:: *)
-(*6.5. Modifications of DefCovD*)
+(*0.0. Modifications of DefCovD*)
 
 
 (* ::Subsection:: *)
-(*6.5.1. CovDModificationsCPS*)
+(*0.0.0. CovDModificationsCPS*)
 
 
 Unprotect[DefCovD];
-Options[DefCovD]=Options[DefCovD]~Join~{VariationallyConstantQ->False};
+Options[DefCovD]=DeleteCases[Options[DefCovD],(Rule|RuleDelayed)[VariationallyConstantQ,_]]~Join~{VariationallyConstantQ->False};
 Options[CovDModificationsCPS]:=Options[DefCovD];
-Protect[DefMetric];
+Protect[DefCovD];
 
 xTension["xAct`xTensor`", DefCovD, "End"] := CovDModificationsCPS;
 
@@ -3859,7 +3916,7 @@ CovDModificationsCPS[covd_[ind_],vbundle_,options:OptionsPattern[Options[DefCovD
 
 
 (* ::Subsection:: *)
-(*6.5.2. Rules for ExpandVertDiffRules*)
+(*0.0.0. Rules for ExpandVertDiffRules*)
 
 
 (* ::Input:: *)
@@ -3953,15 +4010,15 @@ On[RuleDelayed::rhs]
 
 
 (* ::Section:: *)
-(*6.6. Modifications of DefMetric*)
+(*0.0. Modifications of DefMetric*)
 
 
 (* ::Subsection:: *)
-(*6.6.1. MetricModificationsCPS*)
+(*0.0.0. MetricModificationsCPS*)
 
 
 Unprotect[DefMetric];
-Options[DefMetric]=Options[DefMetric]~Join~{VariationallyConstantQ->False};
+Options[DefMetric]=DeleteCases[Options[DefMetric],(Rule|RuleDelayed)[VariationallyConstantQ,_]]~Join~{VariationallyConstantQ->False};
 Options[MetricModificationsCPS]:=Options[DefMetric];
 Protect[DefMetric];
 
@@ -4173,7 +4230,7 @@ MetricModificationsCPS[_,metric_[ind1_?DownIndexQ,ind2_?DownIndexQ],covd_,additi
 
 
 (* ::Subsection:: *)
-(*6.6.2. Modification UndefMetric*)
+(*0.0.0. Modification UndefMetric*)
 
 
 xTension["xAct`xTensor`",UndefMetric, "Beginning"] := UndefMetricModificationsCPSBeg;
@@ -4197,7 +4254,7 @@ UndefMetricModificationsCPSEnd[metric_]:=(
 
 
 (* ::Subsection:: *)
-(*6.6.3. KretschmannToRiemann*)
+(*0.0.0. KretschmannToRiemann*)
 
 
 KretschmannToRiemannAUX[kretschmann_,riemanndown_[-a_Symbol,-b_Symbol,-c_Symbol,-d_Symbol],invMetric_]:=
@@ -4219,7 +4276,7 @@ Protect[KretschmannToRiemann];
 
 
 (* ::Subsection:: *)
-(*6.6.4. Rules for ExpandVertDiffRules*)
+(*0.0.0. Rules for ExpandVertDiffRules*)
 
 
 (* We have to be careful that all objects are defined with their indices in their natural positions and using Inv[metric][a,b] instead of metric[a,b]. Otherwise it would be wrong for Frozen metrics *)
@@ -4327,15 +4384,15 @@ On[RuleDelayed::rhs]
 
 
 (* ::Chapter:: *)
-(*7. Variational calculus*)
+(*0. Variational calculus*)
 
 
 (* ::Section:: *)
-(*7.1. Total derivative term*)
+(*0.0. Total derivative term*)
 
 
 (* ::Subsection:: *)
-(*7.1.1. Total derivative term*)
+(*0.0.0. Total derivative term*)
 
 
 DiscardTotalDerivative[expr_]:=expr/.{term_?TotalDerivativeQ:>0,covd_?CovDQ[a_][Keep[_]]:>0}
@@ -4348,7 +4405,7 @@ Protect[DiscardTotalDerivative,TotalDerivativePotential,OnlyTotalDerivative];
 
 
 (* ::Subsection:: *)
-(*7.1.2. Exchange between divergence and TotalDerivative*)
+(*0.0.0. Exchange between divergence and TotalDerivative*)
 
 
 TotalDerivativeToCovD[expr_]:=expr/.{term_?TotalDerivativeQ:>Module[{der=CovDOfTotalDerivative[term],normal,index},
@@ -4370,11 +4427,11 @@ Protect[TotalDerivativeToCovD,CovDToTotalDerivative,NormalOfCovDToCovD,VertDiffN
 
 
 (* ::Section:: *)
-(*7.2. Auxiliary functions*)
+(*0.0. Auxiliary functions*)
 
 
 (* ::Subsection:: *)
-(*7.2.1. Apply optional functions to an expression*)
+(*0.0.0. Apply optional functions to an expression*)
 
 
 (* Define a helper to apply optional functions *)
@@ -4382,7 +4439,7 @@ applyOpts[ex_,optionalfunctions___] := Fold[#2[#1] &, ex, Flatten@{optionalfunct
 
 
 (* ::Subsection:: *)
-(*7.2.2. Handle fields*)
+(*0.0.0. Handle fields*)
 
 
 (* LieDToCovDNonZeroVertDeg applies LieDToCovD whenever the directional vector has VertDeg>0 *)
@@ -4428,7 +4485,7 @@ FindCovDFromdlExpr[expr_,function_]:=Module[
 
 
 (* ::Subsection:: *)
-(*7.2.3. Handle CovDs*)
+(*0.0.0. Handle CovDs*)
 
 
 (* Takes an expression EXPR and converts it into a list where each element is {{NUMBER1,NUMER2},{rest,term with NUMBER1 CovD}} where NUMBER1 is the highest number of CovD's that appear derive a single tensor and NUMBER2 the second *)  
@@ -4446,7 +4503,6 @@ SplitHighestCovD[der_][monimial_]:=Module[
 (* ======================== CovDOfSquareQ ======================== *)
 (* Return format: {True/False, quotient/expr, oppexpr/deriv, swappedDeriv/deriv, torsionCorrection} *)
 (* torsionCorrection is nonzero ONLY when a derivative swap is performed on a connection with torsion *)
-
 (* ======================== CovDOfSquareQ ======================== *)
 
 CleanDivisionQ[num_,den_]:=Module[{q=DivisionWWedge[num,den]},
@@ -4488,68 +4544,8 @@ CovDOfSquareQ[der_,False][expr_,der_[ind_][tensor_[inds___]]]:={False,expr,der[i
 CovDOfSquareQ[der_,_][expr1_,expr2_]:={False,expr1,expr2,0}
 
 
-(* ::Input:: *)
-(*(* CovDOfSquareQ takes a pair {expr,der[ind][tensor[inds]]} and returns True if tensor[-inds] appears in expr and False otherwise. Furthermore, in the former case, it returns the division and the two inidivial terms. In the later it returns the original expression and the two terms *)*)
-(**)
-(*CovDOfSquareQ[der_,True][expr_,der_[ind1_][der_[ind2_][scalarfield_?ScalarQ[]]]]:=Module[{oppexpr1,oppexpr2,SquareQ1,SquareQ2,quotient},*)
-(*	oppexpr1=der[ind1][scalarfield[]]/.{x_?ABIndexQ:>-x}; (* For scalars, the CovD commute up to Torsion. *)*)
-(*	SquareQ1=!FreeQ[expr,oppexpr1];	*)
-(*	If[SquareQ1,*)
-(*	  ( *)
-(*	  quotient=DivisionWWedge[expr,oppexpr1];*)
-(*	  SquareQ1=FreeQ[quotient,Power[_?xTensorQ[___],n_]/;n<0];*)
-(*	  )*)
-(*	]; (* This ensures that the term is present with the same CovD *)*)
-(*	*)
-(*	oppexpr2=der[ind2][scalarfield[]]/.{x_?ABIndexQ:>-x};*)
-(*	SquareQ2=!FreeQ[expr,oppexpr2];*)
-(*	If[SquareQ2,*)
-(*		( *)
-(*		quotient=DivisionWWedge[expr,oppexpr2];*)
-(*		SquareQ2=FreeQ[quotient,Power[_?xTensorQ[___],n_]/;n<0];*)
-(*		)*)
-(*	]; (* This ensures that the term is present with the same CovD *)*)
-(*	*)
-(*	Which[*)
-(*	SquareQ1,{True,quotient,oppexpr1,der[ind2][der[ind1][scalarfield[]]]},*)
-(*	SquareQ2,{True,quotient,oppexpr2,der[ind1][der[ind2][scalarfield[]]]},*)
-(*	True,{False,expr,der[ind1][der[ind2][scalarfield[]]]}]*)
-(*]*)
-(**)
-(*CovDOfSquareQ[der_,True][expr1_,der_[ind_][expr2_]]:=Module[{oppexpr2=expr2/.{x_?ABIndexQ:>-x},SquareQ,listSymmetries,quotient},*)
-(*	listSymmetries=xAct`xTensor`Private`SymmetryEquivalentsOf[oppexpr2];*)
-(*	SquareQ=!And@@(FreeQ[expr1,#]&/@listSymmetries);*)
-(*	*)
-(*	If[SquareQ,SquareQ=Or@@((FreeQ[#,Power[_?xTensorQ[___],n_]/;n<0]&)/@(DivisionWWedge[expr1,#]&)/@listSymmetries)]; (* This ensures that the term is present with the same CovD *)*)
-(*	If[SquareQ,*)
-(*		{True,adding@(DivisionWWedge[expr1,#,ReturnZeroOrError->Zero]&/@listSymmetries),oppexpr2,der[ind][expr2]},*)
-(*		{False,expr1,der[ind][expr2]}*)
-(*	]*)
-(*]*)
-(*	*)
-(*(* Special case for scalar fields when there is no metric. Since scalars have no indices, they might form a square without needing metric contraction. TODO: a\[NTilde]adir torsi\[OAcute]n con dos derivadas *)*)
-(*CovDOfSquareQ[der_, False][expr_, der_[ind_][scalarfield_?ScalarQ[]]] := Module[{SquareQ,quotient},*)
-(*	SquareQ = !FreeQ[expr, scalarfield[]];*)
-(*	If[SquareQ,*)
-(*		( *)
-(*		quotient=DivisionWWedge[expr,scalarfield[]];*)
-(*		SquareQ=FreeQ[quotient,Power[_?xTensorQ[___],n_]/;n<0];*)
-(*		)*)
-(*	]; (* This ensures that the term is present with the same CovD *)*)
-(*	*)
-(*	If[SquareQ,*)
-(*		{True, quotient, scalarfield[], der[ind][scalarfield[]]},*)
-(*		{False, expr, der[ind][scalarfield[]]}*)
-(*	]*)
-(*]*)
-(*		*)
-(*CovDOfSquareQ[der_,False][expr_,der_[ind_][tensor_[inds___]]]:={False,expr,der[ind][tensor[inds]]}*)
-(**)
-(*CovDOfSquareQ[der_,_][expr1_,expr2_]:={False,expr1,expr2};*)
-
-
 (* ::Subsection:: *)
-(*7.2.4. LagrangianQ*)
+(*0.0.0. LagrangianQ*)
 
 
 LagrangianQ[expr_]:=ScalarQ[expr] && ZeroVertDegQ[expr] && (Length@FindAllOfType[expr,Tensor]>0) 
@@ -4558,7 +4554,7 @@ Protect[LagrangianQ];
 
 
 (* ::Subsection:: *)
-(*7.2.5. Exact1FormQ*)
+(*0.0.0. Exact1FormQ*)
 
 
 BasicVertical1FormQ[expr_]:=BasicVertical1FormQAUX[expr//ExpandVertDiff[]//Expand]
@@ -4569,7 +4565,7 @@ Protect[BasicVertical1FormQAUX];
 
 
 (* ::Subsection:: *)
-(*7.2.6. dlLagrangianQ*)
+(*0.0.0. dlLagrangianQ*)
 
 
 dlLagrangianQ[expr_]:=ScalarQ[expr] && BasicVertical1FormQ[expr] 
@@ -4578,7 +4574,7 @@ Protect[dlLagrangianQ];
 
 
 (* ::Subsection:: *)
-(*7.2.7. Leibniz rules*)
+(*0.0.0. Leibniz rules*)
 
 
 (* We apply Leibniz "backwards" just once (to find the potential) *)
@@ -4633,15 +4629,15 @@ LeibnizRule[dlfield_?VertExactHeadQ[inds1___],der_?CovDQ,option:OptionsPattern[O
 
 (* Different connection: ChangeCovD *)
 LeibnizRule[dlfield_,der1_?CovDQ,option:OptionsPattern[Options[LeibnizRule]]][expr:der2_?CovDQ[_][_],rest_]:=LeibnizRule[dlfield,der1,option][ChangeCovD[expr,der2,der1],rest]/;xAct`xTensor`Private`CompatibleCovDsQ[der1,der2]
-LeibnizRule[dlfield_,der_?CovDQ,option:OptionsPattern[Options[LeibnizRule]]][expr_Plus,rest_]:=LeibnizRule[dlfield,der,option]@@SplitByVertDeg[# rest]&/@expr
+LeibnizRule[dlfield_,der_?CovDQ,option:OptionsPattern[Options[LeibnizRule]]][expr_Plus,rest_]:=Plus@@(LeibnizRule[dlfield,der,option]@@@SplitByVertDeg[# rest])&/@expr
 
 
 (* ::Section:: *)
-(*7.3. Physical information from the Lagrangian*)
+(*0.0. Physical information from the Lagrangian*)
 
 
 (* ::Subsection:: *)
-(*7.3.1. First variation (variation of the Lagrangian)*)
+(*0.0.0. First variation (variation of the Lagrangian)*)
 
 
 Options[FirstVariationOf1Form]:={Simplification->True,ContractMetric->True};
@@ -4682,7 +4678,7 @@ FirstVariationOf1FormAUX[dlfield_,der_,options:OptionsPattern[Options[FirstVaria
   result=Plus@@LeibnizRule[dlfield,der]@@@(dlLagrangian);
   
   result = Which[
-      OptionValue[Simplification] && OptionValue[ContractMetric], (Simplification[IndexCoefficient[result // DiscardTotalDerivative, dlfield]]//ContractMetric)dlfield + (OnlyTotalDerivative[result]// Simplification//ContractMetric),
+      OptionValue[Simplification] && OptionValue[ContractMetric], (Simplification[IndexCoefficient[result // DiscardTotalDerivative, dlfield]//ContractMetric])dlfield + (OnlyTotalDerivative[result]//ContractMetric// Simplification),
       OptionValue[Simplification] && Not[OptionValue[ContractMetric]], Simplification[IndexCoefficient[result // DiscardTotalDerivative, dlfield]] dlfield + (OnlyTotalDerivative[result]// Simplification),
       Not[OptionValue[Simplification]] && OptionValue[ContractMetric], ContractMetric[IndexCoefficient[result // DiscardTotalDerivative, dlfield]] dlfield + (OnlyTotalDerivative[result]// ContractMetric),
       Not[OptionValue[Simplification]] && Not[OptionValue[ContractMetric]], result
@@ -4703,7 +4699,7 @@ Protect[FirstVariationOf1Form,FirstVariation];
 
 
 (* ::Subsection:: *)
-(*7.3.2. Equations of motion*)
+(*0.0.0. Equations of motion*)
 
 
 (* Auxiliary function to deal with the sign that appears when $UseInverseMetric=True due to the fact that dlg[-a,-b]=-dlInvg[-a,-b] *)
@@ -4719,7 +4715,7 @@ EOMOf1Form[wrt_?xTensorQ[inds___],der:(_?CovDQ|None):None][dlLagrangian_]:=Modul
 
     If[VertDeg@dlLagrangian=!=1,Throw@Message[EOMOf1Form::vertdeg]];
     If[xAct`xTensor`Private`SignedVBundleOfIndex/@{inds}=!=SlotsOfTensor@dlfield, (* Checks that the indices are correctly places (except for the inverse metric) *)
-       If[!($UseInverseMetric&&xAct`xTensor`Private`SignedVBundleOfIndex/@{inds}==-SlotsOfTensor@dlfield),Throw@Message[EOMOf1Form::wrongindices,{inds},MasterOf@dlfield]]];
+       If[!($UseInverseMetric&&xAct`xTensor`Private`SignedVBundleOfIndex/@{inds}===-SlotsOfTensor@dlfield),Throw@Message[EOMOf1Form::wrongindices,{inds},MasterOf@dlfield]]];
     
 	dlLagrangianPrepared = ReplaceDummies[dlLagrangian] // ExpandVertDiff[NonConstantTensors->MasterOf@dlfield,HoldExpandVertDiff->MasterOf@dlfield];
 	derAUX=If[der===None,FindCovDFromdlExpr[dlLagrangianPrepared,EOMOf1Form],der];	
@@ -4739,7 +4735,7 @@ Protect[EOMOf1Form,EOM];
 
 
 (* ::Subsection:: *)
-(*7.3.3. SymplecticPotential*)
+(*0.0.0. SymplecticPotential*)
 
 
 (* To extract the symplectic potential from the variation of a Lagrangian wrt to several fields *) 
@@ -4754,7 +4750,7 @@ SymplecticPotential[wrt_,der:(_?CovDQ|None):None][Lagrangian_?LagrangianQ]:=Symp
 
 
 (* ::Subsection:: *)
-(*7.3.4. SymplecticCurrent*)
+(*0.0.0. SymplecticCurrent*)
 
 
 Options[SymplecticCurrentOf1Form]:={HoldExpandVertDiff->None};
@@ -4764,7 +4760,7 @@ Options[SymplecticCurrent]:=Options[SymplecticCurrentOf1Form];
 SymplecticCurrentOf1Form[option:OptionsPattern[Options[SymplecticCurrentOf1Form]]][dlLagrangian_]:=SymplecticCurrentOf1Form[All,None][dlLagrangian]
 SymplecticCurrentOf1Form[der:(_?CovDQ|None):None,option:OptionsPattern[Options[SymplecticCurrentOf1Form]]][dlLagrangian_]:=SymplecticCurrentOf1Form[All,der,option][dlLagrangian]
 SymplecticCurrentOf1Form[All,der:(_?CovDQ|None):None,option:OptionsPattern[Options[SymplecticCurrentOf1Form]]][dlLagrangian_]:=$SymplecticCurrentSign(VertDiff[SymplecticPotentialOf1Form[All,der][dlLagrangian]]//ExpandVertDiff[ConstantTensors->$NormalsOfCovD,HoldExpandVertDiff->OptionValue[HoldExpandVertDiff]])
-SymplecticCurrentOf1Form[wrt_,der:(_?CovDQ|None):None,option:OptionsPattern[Options[SymplecticCurrentOf1Form]]][dlLagrangian_]:=Module[{fields=Head/@DeleteDuplicatesTensors@(TensorWithIndices/@Flatten[{wrt}~Join~{OptionValue[HoldExpandVertDiff]}]),dlnormal=VertDiff[NormalOfCovD[der]]},
+SymplecticCurrentOf1Form[wrt_,der:(_?CovDQ|None):None,option:OptionsPattern[Options[SymplecticCurrentOf1Form]]][dlLagrangian_]:=Module[{fields=Head/@DeleteDuplicatesTensors@(TensorWithIndices/@Flatten[{wrt}~Join~{OptionValue[HoldExpandVertDiff]}])},
  ($SymplecticCurrentSign VertDiff[SymplecticPotentialOf1Form[wrt,der][dlLagrangian]]//ExpandVertDiff[NonConstantTensors->fields,HoldExpandVertDiff->fields])/.(VertDiff[#][_]->0&/@$NormalsOfCovD) (* der can be None *)
  ]
 
@@ -4777,7 +4773,7 @@ Protect[SymplecticCurrentOf1Form,SymplecticPotentialOf1Form,SymplecticPotential,
 
 
 (* ::Subsection:: *)
-(*7.3.5. EnergyMomentum*)
+(*0.0.0. EnergyMomentum*)
 
 
 EnergyMomentum::unknown = "No metric found.";
@@ -4809,7 +4805,7 @@ Protect[EnergyMomentum];
 
 
 (* ::Subsection:: *)
-(*7.3.6. CurrentFromVector*)
+(*0.0.0. CurrentFromVector*)
 
 
 CurrentFromVector[vector_?xTensorQ][expr1__][expr2__]:=CurrentFromVector[TensorWithIndices@vector][expr1][expr2]
@@ -4824,19 +4820,19 @@ CurrentFromVector[vector_][wrt_,der:(_?CovDQ|None):None][Lagrangian_?LagrangianQ
   derAux=If[der===None,FindCovDFromdlExpr[VertDiff@Lagrangian//ExpandVertDiff[],FirstVariationOf1Form],der];	
 	
   normal=NormalOfCovD[derAux,index];
-  $NoetherCurrentSign(normal[-index]vector //ReplaceDummies)Lagrangian-VertInt[vvfLie][SymplecticPotential[fields,derAux][Lagrangian]]//ExpandVertInt[]
+  $NoetherCurrentSign((normal[-index]vector //ReplaceDummies)Lagrangian-VertInt[vvfLie][SymplecticPotential[fields,derAux][Lagrangian]]//ExpandVertInt[])
 ]
 
 Protect[CurrentFromVector];
 
 
 (* ::Subsection:: *)
-(*7.3.7. DivergenceQ*)
+(*0.0.0. DivergenceQ*)
 
 
 Options[DivergenceQ]:={CheckZero->False}
 DivergenceQ::invalidCovDs="`1` is defined over `2` while `3` is defined over `4`. Define an auxiliary CovD over `2` with the option ExtendedFrom->`3`.";
-DivergenceQ::nonmetric="The connection `1` is not metric-compatible and the expression contains indices raised/lowered with a metric. The result are not be reliable. Consider using a frozen-metric or simplifying the expression to remove the non-frozen metric before calling DivergenceQ.";
+DivergenceQ::nonmetric="The connection `1` is not metric-compatible and the expression contains indices raised/lowered with a metric. The result may not be reliable. Consider using a frozen-metric or simplifying the expression to remove the non-frozen metric before calling DivergenceQ.";
 
 (* If only a metric CovD is provided, it finds its metric *)
 DivergenceQ[der_?CovDQ,option:OptionsPattern[Options[DivergenceQ]]][expr_?ScalarQ]/;MetricQ@MetricOfCovD@der:=DivergenceQ[{MetricOfCovD@der,der},der,option][expr]
@@ -4898,7 +4894,7 @@ Protect[DivergenceQ];
 
 
 (* ::Subsection:: *)
-(*7.3.8. FindPotentialGradient*)
+(*0.0.0. FindPotentialGradient*)
 
 
 FindPotentialGradient::loopzero = "Loop detected at iteration `1`. Search aborted. Provide the optional 'iteration' argument to obtain partial results or try applying intermediate simplification functions.";
@@ -4989,7 +4985,7 @@ Protect[FindPotentialGradient];
 
 
 (* ::Subsection:: *)
-(*7.3.9. NoetherSymmetryQ*)
+(*0.0.0. NoetherSymmetryQ*)
 
 
 NoetherSymmetryQ[vvf_][metric_?MetricQ,option:OptionsPattern[Options[DivergenceQ]]][Lagrangian_?LagrangianQ]/;(VVFQ[vvf]||GeneralizedVVFQ[vvf]):=
@@ -5005,7 +5001,7 @@ Protect[NoetherSymmetryQ];
 
 
 (* ::Subsection:: *)
-(*7.3.10. SymmetryPotential*)
+(*0.0.0. SymmetryPotential*)
 
 
 SymmetryPotential[vvf_][metric_?MetricQ][Lagrangian_?LagrangianQ,optionalfunctions___]/;(VVFQ[vvf]||GeneralizedVVFQ[vvf]):=SymmetryPotential[vvf][CovDOfMetric[metric]][Lagrangian,optionalfunctions]
@@ -5018,7 +5014,7 @@ Protect[SymmetryPotential];
 
 
 (* ::Subsection:: *)
-(*7.3.11. NoetherCurrent*)
+(*0.0.0. NoetherCurrent*)
 
 
 NoetherCurrent[vvf_][metric_?MetricQ][Lagrangian_?LagrangianQ,optionalfunctions___]/;(VVFQ[vvf]||GeneralizedVVFQ[vvf]):=NoetherCurrent[vvf][CovDOfMetric[metric]][Lagrangian,optionalfunctions]
@@ -5033,7 +5029,7 @@ Protect[NoetherCurrent];
 
 
 (* ::Chapter:: *)
-(*8. End private and package*)
+(*0. End private and package*)
 
 
 (* ::Input::Initialization:: *)
@@ -5056,11 +5052,11 @@ EndPackage[]
 
 
 (* ::Chapter:: *)
-(*9. Changelog*)
+(*0. Changelog*)
 
 
 (* ::Section:: *)
-(*9.1. v1.1.0 [2026-05-23]*)
+(*0.0. v1.1.2 [2026-XX-XX]*)
 
 
 (* ::Text:: *)
@@ -5083,6 +5079,18 @@ EndPackage[]
 (** Changed MakexTensions[DefTotalDerivative,...] for MakexTensions[DefNormalOfCovD,...]. *)
 (** Fixed NormalOfCovD[PD] to throw an error when no manifold has been defined.*)
 (** Fixed incorrect handling of GGVFs in NoetherCurrent.*)
+(** Fixed edge case in ExpandVertDiff that led to an infinite recursion through SeparateMetric.*)
+(**)
+(** ExpandVertDiff[SeparateMetric->False] returned Null (missing else branch); a SameQ test now precedes the Simplification call.*)
+(** LeibnizRule on a sum (ChangeCovD path) applied @@ to the list of pairs returned by SplitByVertDeg; Lagrangians written with a CovD different from the integration CovD gave a zero SymplecticPotential and wrong EOM.*)
+(** ContractMetric over WWedge[expr2__, der[expr1]] produced a malformed ContractMetric1 call (misplaced bracket).*)
+(** AddVariationalRelation between two exact forms called AddVariationalRelation with two arguments instead of a rule.*)
+(** CurrentFromVector applied $NoetherCurrentSign only to the first term.*)
+(** ExpandVertDiff options (e.g. ExpandVertDiffCovD) are propagated through FilterVertExpand into the expansion rules.*)
+(** Grade, DefCovD and AChristoffel were left unprotected due to typos.*)
+(** Equality of GVVFs and Expand inside total derivatives use UpValues instead of DownValues of System`SameQ, System`Equal and System`Expand.*)
+(** Reloading the package no longer duplicates options of DefTensor/DefCovD/DefMetric nor the rules added to ToCanonical, ContractMetric and SeparateMetric.*)
+(** Minor: Directed->"outwards", TotalDerivativeOfCovD[PD] without manifolds, === in the EOMOf1Form index check, Block for internal flags, dead code removed, typos in usage messages.*)
 (**)
 (*### Enhancements ###*)
 (** Simplified DivergenceQ (optional functions no longer allowed) by extending ToCanonical, ContractMetric, and ScreenDollarIndices to act over And[expr1,expr2].*)
@@ -5095,6 +5103,10 @@ EndPackage[]
 (** Modified MakeLinearDerivative to prevent incorrect chain rule application for ScalarFunctionDefined.*)
 (** Wrapped some global changes inside Block to avoid leakage (e.g., AddVariationalRelation).*)
 (** Improved the documentation for NoetherSymmetryQ.*)
+(** Added ExpandVertDiffRule of Extrinsic, normal and Acceleration.*)
+(** Added VertDeg of Projectormetric.*)
+(** Added ExpandVertDiff of equalities.*)
+(** Added better handle of Dir indices.*)
 (**)
 (*### Refactoring ###*)
 (** Changed some == comparisons to === for robustness.*)

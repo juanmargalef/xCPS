@@ -4,8 +4,8 @@
 cff-version: 1.2.0
 title: xCPS
 message: >-
-  If you use this software, please cite it using the
-  metadata from this file.
+  If you use this software, please cite the article in
+  preferred-citation.
 type: software
 authors:
   - given-names: Juan
@@ -15,7 +15,11 @@ authors:
     orcid: 'https://orcid.org/0000-0003-0118-6284'
 identifiers:
   - type: doi
+    value: 10.1088/1361-6382/aec29e
+    description: Article in Classical and Quantum Gravity
+  - type: doi
     value: 10.48550/arXiv.2606.05204
+    description: arXiv preprint
 repository-code: 'https://github.com/juanmargalef/xCPS/'
 abstract: >-
   xCPS is a Mathematica package that implements the
@@ -25,4 +29,23 @@ keywords:
   - Covariant Phase Space
   - xAct
   - Mathematica
-license: GPL-3.0
+license: GPL-2.0-or-later
+version: 1.1.2
+preferred-citation:
+  type: article
+  title: >-
+    xCPS: an xAct package for covariant phase space, Noether
+    charges, and entropy
+  authors:
+    - given-names: Juan
+      family-names: Margalef-Bentabol
+      orcid: 'https://orcid.org/0000-0003-0118-6284'
+  journal: Classical and Quantum Gravity
+  volume: 43
+  issue: 23
+  start: 235021
+  year: 2026
+  doi: 10.1088/1361-6382/aec29e
+  identifiers:
+    - type: other
+      value: 'arXiv:2606.05204'

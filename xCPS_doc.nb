@@ -323,6 +323,34 @@ Cell[TextData[{
 cf72581325e8"],
 
 Cell[TextData[{
+ "The package itself is described in the following paper. If ",
+ StyleBox["xCPS",
+  FontWeight->"Bold"],
+ " contributes to your research, please cite it:"
+}], "Text"],
+
+Cell[TextData[{
+ StyleBox["xCPS: an xAct package for covariant phase space, Noether charges, \
+and entropy",
+  FontWeight->"Bold",
+  FontColor->GrayLevel[0]],
+ "\[LineSeparator]Juan Margalef-Bentabol\n",
+ ButtonBox["Class. Quantum Grav. 43 (2026) 235021",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://doi.org/10.1088/1361-6382/aec29e"], None},
+  ButtonNote->"https://doi.org/10.1088/1361-6382/aec29e"],
+ " [arXiv: ",
+ ButtonBox["2606.05204",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://arxiv.org/abs/2606.05204"], None},
+  ButtonNote->"https://arxiv.org/abs/2606.05204"],
+ "]"
+}], "ItemNumbered",
+ CellTags->"bibliography xCPS paper"],
+
+Cell[TextData[{
  StyleBox["xCPS",
   FontWeight->"Bold"],
  " is mostly based in the theoretical work of one of the authors of the \
@@ -10708,7 +10736,7 @@ Cell[TextData[{
    RowBox[{
     RowBox[{
      RowBox[{"SymmetryPotential", "[", 
-      RowBox[{"vvf", ",", " ", "iteration"}], "]"}], "[", "der", "]"}], "[", 
+      "vvf", "]"}], "[", RowBox[{"der", ",", " ", "iteration"}], "]"}], "[", 
     RowBox[{"Lagrangian", ",", " ", "optionalfunctions"}], "]"}],
    FontColor->RGBColor[
     0.5019607843137255, 0.5019607843137255, 0.5019607843137255]]], 
@@ -10861,7 +10889,7 @@ expressions."
 Cell[TextData[{
  "This command calls the more general command ",
  Cell[BoxData[
- "FindPotentialDivergence"], "InlineCode",ExpressionUUID->
+ "FindPotentialGradient"], "InlineCode",ExpressionUUID->
   "e6859f2f-824f-f648-8590-a5b8dcd9ffda"],
  " (see Subsection ",
  StyleBox[
@@ -12266,7 +12294,7 @@ Cell[TextData[{
    RowBox[{
     RowBox[{
      RowBox[{"NoetherCurrent", "[", 
-      RowBox[{"vvf", ",", "iteration"}], "]"}], "[", "der", "]"}], "[", 
+      "vvf", "]"}], "[", RowBox[{"der", ",", "iteration"}], "]"}], "[", 
     RowBox[{"Lagrangian", ",", " ", "optionalfunctions"}], "]"}],
    FontWeight->"Bold",
    FontColor->RGBColor[
@@ -18271,7 +18299,7 @@ Cell[TextData[{
   FontWeight->"Bold"],
  " to detect gradients) while ",
  Cell[BoxData[
-  StyleBox["FindPotentialDivergence",
+  StyleBox["FindPotentialGradient",
    FontColor->RGBColor[0., 0., 0.]]], "InlineCode",
   FontColor->RGBColor[
    0.5019607843137255, 0.5019607843137255, 0.5019607843137255],ExpressionUUID->
@@ -18593,7 +18621,7 @@ Cell[BoxData[
 
 Cell[TextData[{
  Cell[BoxData[
- "FindPotentialDivergence"], "InlineCode",ExpressionUUID->
+ "FindPotentialGradient"], "InlineCode",ExpressionUUID->
   "9d21f49d-ad56-2143-9a69-ad23d941a83a"],
  " uses an auxiliary covector that is defined with D",
  Cell[BoxData[
@@ -20675,7 +20703,7 @@ Cell[BoxData["0"], "Output",
 
 Cell[TextData[{
  Cell[BoxData[
-  StyleBox["FindPotentialDivergence",
+  StyleBox["FindPotentialGradient",
    FontColor->RGBColor[0., 0., 0.]]], "InlineCode",ExpressionUUID->
   "49dccc93-6d78-ea4c-8699-4b2eac91211c"],
  " works also with more general tensor like ",
@@ -21826,7 +21854,7 @@ Cell[TextData[{
   FontWeight->"Bold"],
  ": ",
  Cell[BoxData[
-  StyleBox["FindPotentialDivergence",
+  StyleBox["FindPotentialGradient",
    FontColor->RGBColor[0., 0., 0.]]], "InlineCode",ExpressionUUID->
   "429e97a7-f6b2-f648-8dca-332b51aa98fa"],
  " might not work even when the expression is a total divergence. Sometimes, \
@@ -21835,7 +21863,7 @@ the expression needs to be worked out before trying",
   FontFamily->"Times New Roman",
   FontWeight->"Bold"],
  Cell[BoxData[
-  StyleBox["FindPotentialDivergence",
+  StyleBox["FindPotentialGradient",
    FontColor->RGBColor[0., 0., 0.]]], "InlineCode",ExpressionUUID->
   "72446f6f-4f75-8b46-b977-73c73de7182b"],
  " either before or in the middle steps using ",
@@ -153623,7 +153651,7 @@ Cell[TextData[{
  " is a fiducial normal vector associated with a covariant derivative.\n\n",
  Cell[BoxData[
   StyleBox[
-   RowBox[{"dlNormalOfCovDQ", "[", "dln", "]"}],
+   RowBox[{"VertDiffNormalOfCovDQ", "[", "dln", "]"}],
    FontWeight->"Bold",
    FontColor->RGBColor[
     0.5019607843137255, 0.5019607843137255, 0.5019607843137255]]], 
@@ -154957,7 +154985,7 @@ cbe6fbf9dffb"],
 Cell[TextData[{
  Cell[BoxData[
   StyleBox[
-   RowBox[{"dlNormalOfCovDToCovD", "[", "expr", "]"}],
+   RowBox[{"VertDiffNormalOfCovDToCovD", "[", "expr", "]"}],
    FontWeight->"Bold",
    FontColor->RGBColor[
     0.5019607843137255, 0.5019607843137255, 0.5019607843137255]]], 
@@ -155652,7 +155680,7 @@ Cell[BoxData[
 Cell[TextData[{
  "That is the purpose of ",
  Cell[BoxData[
- "dlNormalOfCovDToCovD"], "InlineCode",ExpressionUUID->
+ "VertDiffNormalOfCovDToCovD"], "InlineCode",ExpressionUUID->
   "8d776a34-bac0-8547-85b0-f1f8e702086a"],
  ", which is defined as:"
 }], "Text",
@@ -156088,7 +156116,7 @@ Cell[TextData[{
   "e2e80666-23b0-6a42-9e6c-360b7a6e9c1d"],
  " and then ",
  Cell[BoxData[
- "dlNormalOfCovDToCovD"], "InlineCode",ExpressionUUID->
+ "VertDiffNormalOfCovDToCovD"], "InlineCode",ExpressionUUID->
   "81af8899-bc5a-fa4a-8de5-c5bdd4e83136"],
  ": "
 }], "Text",
@@ -174324,7 +174352,7 @@ Cell[TextData[{
    RowBox[{
     RowBox[{
      RowBox[{"SymmetryPotential", "[", 
-      RowBox[{"vvf", ",", " ", "iteration"}], "]"}], "[", "der", "]"}], "[", 
+      "vvf", "]"}], "[", RowBox[{"der", ",", " ", "iteration"}], "]"}], "[", 
     RowBox[{"Lagrangian", ",", " ", "optionalfunctions"}], "]"}],
    FontColor->RGBColor[
     0.5019607843137255, 0.5019607843137255, 0.5019607843137255]]], 
@@ -174477,7 +174505,7 @@ expressions."
 Cell[TextData[{
  "This command calls the more general command ",
  Cell[BoxData[
- "FindPotentialDivergence"], "InlineCode",ExpressionUUID->
+ "FindPotentialGradient"], "InlineCode",ExpressionUUID->
   "38c08dba-827d-a94c-b2aa-410c5506af62"],
  ", which attempts to find such vector (it is obviously defined up to an \
 exact term i.e. ",
@@ -174876,7 +174904,7 @@ Cell[TextData[{
    RowBox[{
     RowBox[{
      RowBox[{"NoetherCurrent", "[", 
-      RowBox[{"vvf", ",", "iteration"}], "]"}], "[", "der", "]"}], "[", 
+      "vvf", "]"}], "[", RowBox[{"der", ",", "iteration"}], "]"}], "[", 
     RowBox[{"Lagrangian", ",", " ", "optionalfunctions"}], "]"}],
    FontWeight->"Bold",
    FontColor->RGBColor[
@@ -264858,7 +264886,7 @@ Cell[TextData[{
 Cell[TextData[{
  "Improve algorithm for ",
  Cell[BoxData[
- "FindPotentialDivergence"], "InlineCode",ExpressionUUID->
+ "FindPotentialGradient"], "InlineCode",ExpressionUUID->
   "0c0c464a-a64f-6f44-a34d-2b8a16ee785e"],
  ". Maybe a tree search type."
 }], "Item",
