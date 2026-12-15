@@ -276,7 +276,7 @@ FindPotentialGradient::usage="FindPotentialGradient[der, iteration][expr, option
 FindPotentialGradient[metric, iteration][expr, optionalfunctions]=FindPotentialGradient[CovDOfMetric[metric], iteration][expr, optionalfunctions].
 - 'iteration' is an optional positive integer that limits the amount of iteration in order to obtain the middle steps.
 - 'optionalfunctions' are functions that are applied in the intermediate steps to simplify the expressions.
-Terms without derivatives left at the end always lead to a failure: it returns $Failed with the message FindPotentialGradient::notdiv (or, for a finite 'iteration', the partial potential with the message FindPotentialGradient::partial). Some of them can disappear with the optionalfunctions (e.g. a rule for the Ricci identity or a Bianchi identity).";
+Terms without derivatives left at the end always lead to a failure: it returns $Failed with the message FindPotentialGradient::notdiv (or, for a finite 'iteration', the partial potential with the message FindPotentialGradient::partial). Some of them can disappear with the optionalfunctions (e.g. a rule for the Bianchi identity).";
 
 FirstVariation::usage="FirstVariation[tensors, der, options][Lagrangian] is equivalent to FirstVariationOf1Form[tensors, der, options][VertDiff@Lagrangian].";
 
@@ -4903,7 +4903,7 @@ FindPotentialGradient::loop = "Loop detected at iteration `1`. Returning the acc
 FindPotentialGradient::maxdepth = "Maximum recursion depth (`1`) reached without convergence. Try applying intermediate simplification functions.";
 FindPotentialGradient::baditer = "Invalid iteration count `1`. Expected a non-negative integer or Infinity.";
 FindPotentialGradient::nonormal = "No fiducial normal found in the result.";
-FindPotentialGradient::notdiv = "The terms `1` could not be written as a gradient using the Leibniz rule, so no potential is returned. Some of them can disappear with the optionalfunctions (e.g. a rule for the Ricci identity or a Bianchi identity).";
+FindPotentialGradient::notdiv = "The terms `1` could not be written as a gradient using the Leibniz rule, so no potential is returned. Some of them can disappear with the optionalfunctions (e.g. a rule for the Bianchi identity).";
 FindPotentialGradient::partial = "Partial result: the terms `1` were not written as a gradient within the given number of iterations and are not included in the potential.";
 
 $FindPotentialGradientMaxDepth = 100;

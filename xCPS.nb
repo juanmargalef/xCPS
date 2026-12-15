@@ -774,7 +774,7 @@ optionalfunctions]=FindPotentialGradient[CovDOfMetric[metric], \
 iteration][expr, optionalfunctions].\n- 'iteration' is an optional positive \
 integer that limits the amount of iteration in order to obtain the middle \
 steps.\n- 'optionalfunctions' are functions that are applied in the \
-intermediate steps to simplify the expressions.\nTerms without derivatives left at the end always lead to a failure: it returns $Failed with the message FindPotentialGradient::notdiv (or, for a finite 'iteration', the partial potential with the message FindPotentialGradient::partial). Some of them can disappear with the optionalfunctions (e.g. a rule for the Ricci identity or a Bianchi identity).\>\""}], ";"}], 
+intermediate steps to simplify the expressions.\nTerms without derivatives left at the end always lead to a failure: it returns $Failed with the message FindPotentialGradient::notdiv (or, for a finite 'iteration', the partial potential with the message FindPotentialGradient::partial). Some of them can disappear with the optionalfunctions (e.g. a rule for the Bianchi identity).\>\""}], ";"}], 
   "\[IndentingNewLine]"}], "\n", 
  RowBox[{
   RowBox[{
@@ -31210,7 +31210,7 @@ Infinity.\>\""}], ";"}], "\n",
   RowBox[{
    RowBox[{
     RowBox[{"FindPotentialGradient", "::", "nonormal"}], " ", "=", 
-    " ", "\"\<No fiducial normal found in the result.\>\""}], ";"}], "\n", RowBox[{RowBox[{"FindPotentialGradient", "::", "notdiv"}], " ", "=", " ", "\"\<The terms `1` could not be written as a gradient using the Leibniz rule, so no potential is returned. Some of them can disappear with the optionalfunctions (e.g. a rule for the Ricci identity or a Bianchi identity).\>\"", ";"}], "\n", RowBox[{RowBox[{"FindPotentialGradient", "::", "partial"}], " ", "=", " ", "\"\<Partial result: the terms `1` were not written as a gradient within the given number of iterations and are not included in the potential.\>\"", ";"}], "\n"}], "\n", 
+    " ", "\"\<No fiducial normal found in the result.\>\""}], ";"}], "\n", RowBox[{RowBox[{"FindPotentialGradient", "::", "notdiv"}], " ", "=", " ", "\"\<The terms `1` could not be written as a gradient using the Leibniz rule, so no potential is returned. Some of them can disappear with the optionalfunctions (e.g. a rule for the Bianchi identity).\>\"", ";"}], "\n", RowBox[{RowBox[{"FindPotentialGradient", "::", "partial"}], " ", "=", " ", "\"\<Partial result: the terms `1` were not written as a gradient within the given number of iterations and are not included in the potential.\>\"", ";"}], "\n"}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{"$FindPotentialGradientMaxDepth", " ", "=", " ", "100"}], ";"}], 
