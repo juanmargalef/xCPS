@@ -55600,7 +55600,7 @@ Cell[TextData[{
  ".\n\n",
  Cell[BoxData[
   StyleBox[
-   RowBox[{"TensorOfPartialPartial", "[", "PartialPartialTensor", "]"}],
+   RowBox[{"TensorsOfPartialPartial", "[", "PartialPartialTensor", "]"}],
    FontWeight->"Bold",
    FontColor->RGBColor[
     0.5019607843137255, 0.5019607843137255, 0.5019607843137255]]], 
@@ -140461,7 +140461,7 @@ Dependency/Influence",ExpressionUUID->"4fdd1e0c-9b88-dd40-8dca-8433527dbd61"],
 Cell[TextData[{
  Cell[BoxData[
   StyleBox[
-   RowBox[{"ListVariationalRelationOf", "[", 
+   RowBox[{"ListVariationalRelationsOf", "[", 
     RowBox[{"tensor", ",", " ", "option"}], "]"}],
    FontWeight->"Bold",
    FontColor->RGBColor[
