@@ -275,7 +275,8 @@ FindCyclicVariationalRelations::usage="FindCyclicVariationalRelations[graph, opt
 FindPotentialGradient::usage="FindPotentialGradient[der, iteration][expr, optionalfunctions] looks for 'potential' such that potential expr=der[ind][potential].\n
 FindPotentialGradient[metric, iteration][expr, optionalfunctions]=FindPotentialGradient[CovDOfMetric[metric], iteration][expr, optionalfunctions].
 - 'iteration' is an optional positive integer that limits the amount of iteration in order to obtain the middle steps.
-- 'optionalfunctions' are functions that are applied in the intermediate steps to simplify the expressions.";
+- 'optionalfunctions' are functions that are applied in the intermediate steps to simplify the expressions.
+Terms without derivatives (or that cannot be integrated) are never dropped silently: if some remain, it returns $Failed with the message FindPotentialGradient::notdiv (or, for a finite 'iteration', the partial potential with the message FindPotentialGradient::partial). Identities needed to integrate them (e.g. the Ricci identity or a Bianchi identity) must be supplied by the user.";
 
 FirstVariation::usage="FirstVariation[tensors, der, options][Lagrangian] is equivalent to FirstVariationOf1Form[tensors, der, options][VertDiff@Lagrangian].";
 
@@ -4902,6 +4903,8 @@ FindPotentialGradient::loop = "Loop detected at iteration `1`. Returning the acc
 FindPotentialGradient::maxdepth = "Maximum recursion depth (`1`) reached without convergence. Try applying intermediate simplification functions.";
 FindPotentialGradient::baditer = "Invalid iteration count `1`. Expected a non-negative integer or Infinity.";
 FindPotentialGradient::nonormal = "No fiducial normal found in the result.";
+FindPotentialGradient::notdiv = "The terms `1` could not be written as a divergence by integration by parts, so no potential is returned. If they are a divergence through some identity (e.g. the Ricci or a Bianchi identity), apply it as a rule or pass it in optionalfunctions.";
+FindPotentialGradient::partial = "Partial result: the terms `1` were not integrated within the given number of iterations and are not included in the potential.";
 
 $FindPotentialGradientMaxDepth = 100;
 
@@ -4916,12 +4919,12 @@ FindPotentialGradient[derORmetric : (_?CovDQ | _?MetricQ)][expr_, optionalfuncti
 
 (* TotalDerivative is already a potential, so we only need to extract it *)
 FindPotentialGradient[der_?CovDQ,iteration_][totder_?TotalDerivativeQ[expr1_],optionalfunctions___]/;TotalDerivativeOfCovD[der]==totder:=expr1
-FindPotentialGradient[der_?CovDQ,iteration_][totder_?TotalDerivativeQ[expr1_]+expr2_,optionalfunctions___]/;TotalDerivativeOfCovD[der]==totder:=expr1+FindPotentialGradient[der,iteration][expr2,optionalfunctions]
+FindPotentialGradient[der_?CovDQ,iteration_][totder_?TotalDerivativeQ[expr1_]+expr2_,optionalfunctions___]/;TotalDerivativeOfCovD[der]==totder:=With[{potential2=FindPotentialGradient[der,iteration][expr2,optionalfunctions]},If[potential2===$Failed,$Failed,expr1+potential2]]
 
 FindPotentialGradient[der_?CovDQ,iteration_][expr_,optionalfunctions___]:=Block[{$FPGSeenHashes=<||>,$FPGDepth=0},
     Module[{result},
         result=Catch[FindPotentialGradientAUX[der,iteration][expr,optionalfunctions],$FPGLoopTag];
-        If[result===0,0,ProjectOntoNormal[der,result]]]]
+        Which[result===0,0,result===$Failed,$Failed,True,CheckFPGRemainder[der,iteration,result]]]]
 
 ProjectOntoNormal[der_?CovDQ,result_]/;der=!=PD:=Module[{manifold=ManifoldOfCovD[der],normal,coeff},
     normal=NormalOfCovD[der][-DummyIn[Tangent[manifold]]];
@@ -4935,6 +4938,16 @@ ProjectOntoNormal[PD,result_]:=Module[{normals,normal,coeff},
         normal=normals[[1]];
         coeff=result//IndexCoefficient[#,normal]&//ContractMetric//ToCanonical[#,UseMetricOnVBundle->None]&//Simplify;
         coeff normal]]
+
+(* The terms of the result without the fiducial normal are the ones that could not be integrated. They are never dropped silently: with infinite iterations FindPotentialGradient fails; with a finite number it returns the partial potential with a message. *)
+RemainderWithoutNormal[der_,result_]:=Module[{heads=If[der===PD,DeleteDuplicates[Head/@FindAllOfType[result,NormalOfPD]],{NormalOfCovD[der]}]},
+    (Expand[result]/.h_[__]/;MemberQ[heads,h]:>0)//ContractMetric//ToCanonical//Simplification]
+
+CheckFPGRemainder[der_,iteration_,result_]:=Module[{remainder=RemainderWithoutNormal[der,result]},
+    Which[
+        remainder===0,ProjectOntoNormal[der,result],
+        iteration===Infinity,Message[FindPotentialGradient::notdiv,remainder];$Failed,
+        True,Message[FindPotentialGradient::partial,remainder];ProjectOntoNormal[der,result]]]
 
 FindPotentialGradientAUX[__][0,___]:=0;
 FindPotentialGradientAUX[_?CovDQ,0][expr_,___]:=expr;
@@ -4968,7 +4981,7 @@ FindPotentialGradientAUX[der_?CovDQ,iteration_][expr_,optionalfunctions___]:=Blo
 		        Which[
 		            KeyExistsQ[$FPGSeenHashes,h],
 		                If[iteration===Infinity,
-		                    Message[FindPotentialGradient::loopzero,$FPGDepth];Throw[0,$FPGLoopTag],
+		                    Message[FindPotentialGradient::loopzero,$FPGDepth];Throw[$Failed,$FPGLoopTag],
 		                    Message[FindPotentialGradient::loop,$FPGDepth];adding@Flatten@{resultAfterLeibniz,leibnizResult[[1]]}
 		                ],
 		            $FPGDepth>=$FindPotentialGradientMaxDepth,
@@ -5024,8 +5037,8 @@ NoetherCurrent[vvf_][der_?CovDQ][Lagrangian_?LagrangianQ,optionalfunctions___]/;
 
 NoetherCurrent[vvf_][metric_?MetricQ,iteration_][Lagrangian_?LagrangianQ,optionalfunctions___]/;(VVFQ[vvf]||GeneralizedVVFQ[vvf]):=NoetherCurrent[vvf][CovDOfMetric[metric],iteration][Lagrangian,optionalfunctions]
 
-NoetherCurrent[vvf_?VVFQ][der_?CovDQ,iteration_][Lagrangian_?LagrangianQ,optionalfunctions___]:=Check[$NoetherCurrentSign (SymmetryPotential[vvf][der,iteration][Lagrangian,optionalfunctions]-(VertInt[vvf][SymplecticPotential[ComponentsOfVVF[vvf],der][Lagrangian]]//ExpandVertInt[])),(Message[NoetherCurrent::incomplete];$Failed),{$RecursionLimit::reclim,FindPotentialGradient::loopzero,FindPotentialGradient::maxdepth,FindPotentialGradient::nonormal}]
-NoetherCurrent[vvf_?GeneralizedVVFQ][der_?CovDQ,iteration_][Lagrangian_?LagrangianQ,optionalfunctions___]:=Check[$NoetherCurrentSign (SymmetryPotential[vvf][der,iteration][Lagrangian,optionalfunctions]-(VertInt[vvf][SymplecticPotential[ComponentsOfGeneralizedVVF[vvf],der][Lagrangian]]//ExpandVertInt[])),(Message[NoetherCurrent::incomplete];$Failed),{$RecursionLimit::reclim,FindPotentialGradient::loopzero,FindPotentialGradient::maxdepth,FindPotentialGradient::nonormal}]
+NoetherCurrent[vvf_?VVFQ][der_?CovDQ,iteration_][Lagrangian_?LagrangianQ,optionalfunctions___]:=Check[$NoetherCurrentSign (SymmetryPotential[vvf][der,iteration][Lagrangian,optionalfunctions]-(VertInt[vvf][SymplecticPotential[ComponentsOfVVF[vvf],der][Lagrangian]]//ExpandVertInt[])),(Message[NoetherCurrent::incomplete];$Failed),{$RecursionLimit::reclim,FindPotentialGradient::loopzero,FindPotentialGradient::maxdepth,FindPotentialGradient::nonormal,FindPotentialGradient::notdiv}]
+NoetherCurrent[vvf_?GeneralizedVVFQ][der_?CovDQ,iteration_][Lagrangian_?LagrangianQ,optionalfunctions___]:=Check[$NoetherCurrentSign (SymmetryPotential[vvf][der,iteration][Lagrangian,optionalfunctions]-(VertInt[vvf][SymplecticPotential[ComponentsOfGeneralizedVVF[vvf],der][Lagrangian]]//ExpandVertInt[])),(Message[NoetherCurrent::incomplete];$Failed),{$RecursionLimit::reclim,FindPotentialGradient::loopzero,FindPotentialGradient::maxdepth,FindPotentialGradient::nonormal,FindPotentialGradient::notdiv}]
 
 Protect[NoetherCurrent];
 
@@ -5058,7 +5071,18 @@ EndPackage[]
 
 
 (* ::Section:: *)
-(*0.0. v1.1.2 [2026-12-14]*)
+(*0.0. v1.1.3 [unreleased]*)
+
+
+(* ::Text:: *)
+(*### Bug Fixes ###*)
+(** FindPotentialGradient no longer drops the terms that it cannot integrate by parts (terms without derivatives, e.g. the Ricci term of the GR Noether current, or inputs such as g[a,b], which returned 0). With infinite iterations it returns $Failed with the new message FindPotentialGradient::notdiv, which shows those terms; with a finite iteration it returns the partial potential with the new message FindPotentialGradient::partial.*)
+(** FindPotentialGradient returns $Failed instead of 0 when a loop is detected (FindPotentialGradient::loopzero).*)
+(** NoetherCurrent also returns $Failed with NoetherCurrent::incomplete when FindPotentialGradient::notdiv is raised.*)
+
+
+(* ::Section:: *)
+(*0.1. v1.1.2 [2026-12-14]*)
 
 
 (* ::Text:: *)
