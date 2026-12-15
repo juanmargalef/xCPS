@@ -276,7 +276,7 @@ FindPotentialGradient::usage="FindPotentialGradient[der, iteration][expr, option
 FindPotentialGradient[metric, iteration][expr, optionalfunctions]=FindPotentialGradient[CovDOfMetric[metric], iteration][expr, optionalfunctions].
 - 'iteration' is an optional positive integer that limits the amount of iteration in order to obtain the middle steps.
 - 'optionalfunctions' are functions that are applied in the intermediate steps to simplify the expressions.
-Terms without derivatives (or that cannot be integrated) are never dropped silently: if some remain, it returns $Failed with the message FindPotentialGradient::notdiv (or, for a finite 'iteration', the partial potential with the message FindPotentialGradient::partial). Identities needed to integrate them (e.g. the Ricci identity or a Bianchi identity) must be supplied by the user.";
+Terms without derivatives left at the end always lead to a failure: it returns $Failed with the message FindPotentialGradient::notdiv (or, for a finite 'iteration', the partial potential with the message FindPotentialGradient::partial). Some of them can disappear with the optionalfunctions (e.g. a rule for the Ricci identity or a Bianchi identity).";
 
 FirstVariation::usage="FirstVariation[tensors, der, options][Lagrangian] is equivalent to FirstVariationOf1Form[tensors, der, options][VertDiff@Lagrangian].";
 
@@ -4903,8 +4903,8 @@ FindPotentialGradient::loop = "Loop detected at iteration `1`. Returning the acc
 FindPotentialGradient::maxdepth = "Maximum recursion depth (`1`) reached without convergence. Try applying intermediate simplification functions.";
 FindPotentialGradient::baditer = "Invalid iteration count `1`. Expected a non-negative integer or Infinity.";
 FindPotentialGradient::nonormal = "No fiducial normal found in the result.";
-FindPotentialGradient::notdiv = "The terms `1` could not be written as a divergence by integration by parts, so no potential is returned. If they are a divergence through some identity (e.g. the Ricci or a Bianchi identity), apply it as a rule or pass it in optionalfunctions.";
-FindPotentialGradient::partial = "Partial result: the terms `1` were not integrated within the given number of iterations and are not included in the potential.";
+FindPotentialGradient::notdiv = "The terms `1` could not be written as a gradient using the Leibniz rule, so no potential is returned. Some of them can disappear with the optionalfunctions (e.g. a rule for the Ricci identity or a Bianchi identity).";
+FindPotentialGradient::partial = "Partial result: the terms `1` were not written as a gradient within the given number of iterations and are not included in the potential.";
 
 $FindPotentialGradientMaxDepth = 100;
 
@@ -4939,7 +4939,7 @@ ProjectOntoNormal[PD,result_]:=Module[{normals,normal,coeff},
         coeff=result//IndexCoefficient[#,normal]&//ContractMetric//ToCanonical[#,UseMetricOnVBundle->None]&//Simplify;
         coeff normal]]
 
-(* The terms of the result without the fiducial normal are the ones that could not be integrated. They are never dropped silently: with infinite iterations FindPotentialGradient fails; with a finite number it returns the partial potential with a message. *)
+(* The terms of the result without the fiducial normal are the ones that could not be written as a gradient. With infinite iterations they make FindPotentialGradient fail; with a finite number it returns the partial potential with a message. *)
 RemainderWithoutNormal[der_,result_]:=Module[{heads=If[der===PD,DeleteDuplicates[Head/@FindAllOfType[result,NormalOfPD]],{NormalOfCovD[der]}]},
     (Expand[result]/.h_[__]/;MemberQ[heads,h]:>0)//ContractMetric//ToCanonical//Simplification]
 
@@ -5076,7 +5076,7 @@ EndPackage[]
 
 (* ::Text:: *)
 (*### Bug Fixes ###*)
-(** FindPotentialGradient no longer drops the terms that it cannot integrate by parts (terms without derivatives, e.g. the Ricci term of the GR Noether current, or inputs such as g[a,b], which returned 0). With infinite iterations it returns $Failed with the new message FindPotentialGradient::notdiv, which shows those terms; with a finite iteration it returns the partial potential with the new message FindPotentialGradient::partial.*)
+(** FindPotentialGradient fails when terms without derivatives are left at the end, since they cannot be written as a gradient with the Leibniz rule (e.g. the Ricci term of the GR Noether current, or inputs such as g[a,b], which returned 0). Before, they were dropped. With infinite iterations it returns $Failed with the new message FindPotentialGradient::notdiv, which shows those terms; with a finite iteration it returns the partial potential with the new message FindPotentialGradient::partial.*)
 (** FindPotentialGradient returns $Failed instead of 0 when a loop is detected (FindPotentialGradient::loopzero).*)
 (** NoetherCurrent also returns $Failed with NoetherCurrent::incomplete when FindPotentialGradient::notdiv is raised.*)
 
