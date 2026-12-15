@@ -774,7 +774,7 @@ optionalfunctions]=FindPotentialGradient[CovDOfMetric[metric], \
 iteration][expr, optionalfunctions].\n- 'iteration' is an optional positive \
 integer that limits the amount of iteration in order to obtain the middle \
 steps.\n- 'optionalfunctions' are functions that are applied in the \
-intermediate steps to simplify the expressions.\>\""}], ";"}], 
+intermediate steps to simplify the expressions.\nTerms without derivatives left at the end always lead to a failure: it returns $Failed with the message FindPotentialGradient::notdiv (or, for a finite 'iteration', the partial potential with the message FindPotentialGradient::partial). Some of them can disappear with the optionalfunctions (e.g. a rule for the Bianchi identity).\>\""}], ";"}], 
   "\[IndentingNewLine]"}], "\n", 
  RowBox[{
   RowBox[{
@@ -31210,7 +31210,7 @@ Infinity.\>\""}], ";"}], "\n",
   RowBox[{
    RowBox[{
     RowBox[{"FindPotentialGradient", "::", "nonormal"}], " ", "=", 
-    " ", "\"\<No fiducial normal found in the result.\>\""}], ";"}], "\n"}], "\n", 
+    " ", "\"\<No fiducial normal found in the result.\>\""}], ";"}], "\n", RowBox[{RowBox[{"FindPotentialGradient", "::", "notdiv"}], " ", "=", " ", "\"\<The terms `1` could not be written as a gradient using the Leibniz rule, so no potential is returned. Some of them can disappear with the optionalfunctions (e.g. a rule for the Bianchi identity).\>\"", ";"}], "\n", RowBox[{RowBox[{"FindPotentialGradient", "::", "partial"}], " ", "=", " ", "\"\<Partial result: the terms `1` were not written as a gradient within the given number of iterations and are not included in the potential.\>\"", ";"}], "\n"}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{"$FindPotentialGradientMaxDepth", " ", "=", " ", "100"}], ";"}], 
@@ -31324,11 +31324,7 @@ Infinity.\>\""}], ";"}], "\n",
         "expr2_"}], ",", "optionalfunctions___"}], "]"}], "/;", 
     RowBox[{
      RowBox[{"TotalDerivativeOfCovD", "[", "der", "]"}], "==", "totder"}]}], ":=", 
-   RowBox[{"expr1", "+", 
-    RowBox[{
-     RowBox[{"FindPotentialGradient", "[", 
-      RowBox[{"der", ",", "iteration"}], "]"}], "[", 
-     RowBox[{"expr2", ",", "optionalfunctions"}], "]"}]}]}], "\n"}], "\n", 
+   RowBox[{"With", "[", "{", "potential2", "=", "FindPotentialGradient", "[", "der", ",", "iteration", "]", "[", "expr2", ",", "optionalfunctions", "]", "}", ",", "If", "[", "potential2", "===", "$Failed", ",", "$Failed", ",", "expr1", "+", "potential2", "]", "]"}]}], "\n"}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{
@@ -31355,11 +31351,7 @@ Infinity.\>\""}], ";"}], "\n",
              RowBox[{"der", ",", "iteration"}], "]"}], "[", 
             RowBox[{"expr", ",", "optionalfunctions"}], "]"}], ",", 
            "$FPGLoopTag"}], "]"}]}], ";", "\n", "        ", 
-        RowBox[{"If", "[", 
-         RowBox[{
-          RowBox[{"result", "===", "0"}], ",", "0", ",", 
-          RowBox[{"ProjectOntoNormal", "[", 
-           RowBox[{"der", ",", "result"}], "]"}]}], "]"}]}]}], "]"}]}], 
+        RowBox[{"Which", "[", "result", "===", "0", ",", "0", ",", "result", "===", "$Failed", ",", "$Failed", ",", "True", ",", "CheckFPGRemainder", "[", "der", ",", "iteration", ",", "result", "]", "]"}]}]}], "]"}]}], 
     "]"}]}], "\n"}], "\n", 
  RowBox[{
   RowBox[{
@@ -31432,6 +31424,8 @@ Infinity.\>\""}], ";"}], "\n",
                RowBox[{"UseMetricOnVBundle", "->", "None"}]}], "]"}], "&"}]}],
             "//", "Simplify"}]}], ";", "\n", "        ", 
          RowBox[{"coeff", " ", "normal"}]}]}], "]"}]}]}], "]"}]}], "\n"}], "\n", 
+ RowBox[{RowBox[{RowBox[{"(*", " The terms of the result without the fiducial normal are the ones that could not be written as a gradient. With infinite iterations they make FindPotentialGradient fail; with a finite number it returns the partial potential with a message. ", "*)"}]}], "\n", RowBox[{"RemainderWithoutNormal", "[", "der_", ",", "result_", "]", ":=", "Module", "[", "{", "heads", "=", "If", "[", "der", "===", "PD", ",", "DeleteDuplicates", "[", "Head", "/@", "FindAllOfType", "[", "result", ",", "NormalOfPD", "]", "]", ",", "{", "NormalOfCovD", "[", "der", "]", "}", "]", "}", ",", "\n", "    ", "(", "Expand", "[", "result", "]", "/.", "h_", "[", "__", "]", "/;", "MemberQ", "[", "heads", ",", "h", "]", ":>", "0", ")", "//", "ContractMetric", "//", "ToCanonical", "//", "Simplification", "]"}], "\n"}], "\n", 
+ RowBox[{RowBox[{"CheckFPGRemainder", "[", "der_", ",", "iteration_", ",", "result_", "]", ":=", "Module", "[", "{", "remainder", "=", "RemainderWithoutNormal", "[", "der", ",", "result", "]", "}", ",", "\n", "    ", "Which", "[", "\n", "        ", "remainder", "===", "0", ",", "ProjectOntoNormal", "[", "der", ",", "result", "]", ",", "\n", "        ", "iteration", "===", "Infinity", ",", "Message", "[", RowBox[{"FindPotentialGradient", "::", "notdiv"}], ",", "remainder", "]", ";", "$Failed", ",", "\n", "        ", "True", ",", "Message", "[", RowBox[{"FindPotentialGradient", "::", "partial"}], ",", "remainder", "]", ";", "ProjectOntoNormal", "[", "der", ",", "result", "]", "]", "]"}], "\n"}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{
@@ -31616,7 +31610,7 @@ Infinity.\>\""}], ";"}], "\n",
                     RowBox[{"FindPotentialGradient", "::", "loopzero"}], ",", 
                     "$FPGDepth"}], "]"}], ";", 
                   RowBox[{"Throw", "[", 
-                   RowBox[{"0", ",", "$FPGLoopTag"}], "]"}]}], ",", "\n", 
+                   RowBox[{"$Failed", ",", "$FPGLoopTag"}], "]"}]}], ",", "\n", 
                  "\t\t                    ", 
                  RowBox[{
                   RowBox[{"Message", "[", 
@@ -32082,7 +32076,7 @@ Cell[BoxData[{
       RowBox[{"$RecursionLimit", "::", "reclim"}], ",", 
       RowBox[{"FindPotentialGradient", "::", "loopzero"}], ",", 
       RowBox[{"FindPotentialGradient", "::", "maxdepth"}], ",", 
-      RowBox[{"FindPotentialGradient", "::", "nonormal"}]}], "}"}]}], "]"}]}], "\n", 
+      RowBox[{"FindPotentialGradient", "::", "nonormal"}], ",", RowBox[{"FindPotentialGradient", "::", "notdiv"}]}], "}"}]}], "]"}]}], "\n", 
  RowBox[{
   RowBox[{
    RowBox[{
@@ -32124,7 +32118,7 @@ Cell[BoxData[{
       RowBox[{"$RecursionLimit", "::", "reclim"}], ",", 
       RowBox[{"FindPotentialGradient", "::", "loopzero"}], ",", 
       RowBox[{"FindPotentialGradient", "::", "maxdepth"}], ",", 
-      RowBox[{"FindPotentialGradient", "::", "nonormal"}]}], "}"}]}], "]"}]}], "\n"}], "\n", 
+      RowBox[{"FindPotentialGradient", "::", "nonormal"}], ",", RowBox[{"FindPotentialGradient", "::", "notdiv"}]}], "}"}]}], "]"}]}], "\n"}], "\n", 
  RowBox[{
   RowBox[{"Protect", "[", "NoetherCurrent", "]"}], ";"}]}], "Code",
  CellChangeTimes->{{3.950034331813085*^9, 3.950034356207617*^9}, {
@@ -32295,6 +32289,31 @@ Cell[TextData[{
    3.9852640037807655`*^9, 3.985264005535158*^9}, 
    3.985264494584013*^9},ExpressionUUID->"6121466d-6da4-864f-9811-\
 ad79c3c8f1f6"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ 
+ CounterBox["Chapter"],
+ ".",
+ 
+ CounterBox["Section"],
+ ". v1.1.3 [unreleased]"
+}], "Section",ExpressionUUID->"45005be9-2dd3-4994-8ed9-6949ec7bdedc"],
+
+Cell[TextData[{
+ "### Bug Fixes ###",
+ "\n* ",
+ Cell[BoxData["FindPotentialGradient"], "InlineCode",ExpressionUUID->"ab3a86a4-e3c7-4f1d-9803-f20fe1b3f524"],
+ " fails when terms without derivatives are left at the end, since they cannot be written as a gradient with the Leibniz rule (e.g. the Ricci term of the GR Noether current, or inputs such as g[a,b], which returned 0). Before, they were dropped. With infinite iterations it returns $Failed with the new message FindPotentialGradient::notdiv, which shows those terms; with a finite iteration it returns the partial potential with the new message FindPotentialGradient::partial.",
+ "\n* ",
+ Cell[BoxData["FindPotentialGradient"], "InlineCode",ExpressionUUID->"ff791a3d-e715-4204-975c-8d2ddc03573e"],
+ " returns $Failed instead of 0 when a loop is detected (FindPotentialGradient::loopzero).",
+ "\n* ",
+ Cell[BoxData["NoetherCurrent"], "InlineCode",ExpressionUUID->"7b117b70-c7e8-4a82-b05e-37c2583d653f"],
+ " also returns $Failed with NoetherCurrent::incomplete when FindPotentialGradient::notdiv is raised."
+}], "Text",ExpressionUUID->"d43006e4-ace7-449f-84c7-7c0aa0bd7124"]
+}, Open  ]],
 
 Cell[CellGroupData[{
 
